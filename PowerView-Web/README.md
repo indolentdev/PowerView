@@ -1,5 +1,11 @@
 # PowerViewWeb
 
+On Debian install nvm (https://github.com/nvm-sh/nvm)
+Then do:
+- nvm install 22
+- nvm use 22
+
+
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 6.2.3.
 
 ## Development server
