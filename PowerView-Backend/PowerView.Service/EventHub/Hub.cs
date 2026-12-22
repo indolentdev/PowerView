@@ -43,6 +43,12 @@ namespace PowerView.Service.EventHub
             eventQueue.Enqueue(InScopeAction((ss) => piper.PipeDayReadings(ss, utcNow)));
             eventQueue.Enqueue(InScopeAction((ss) => piper.PipeMonthReadings(ss, utcNow)));
             eventQueue.Enqueue(InScopeAction((ss) => meterEventCoordinator.DetectAndNotify(ss, utcNow)));
+            SignalImports();
+        }
+
+        public void SignalImports()
+        {
+            var utcNow = DateTime.UtcNow;
             eventQueue.Enqueue(InScopeFunc((ss) => energiDataServiceImport.Import(ss, utcNow)));
         }
 

@@ -8,6 +8,7 @@ using PowerView.Model;
 using PowerView.Model.Repository;
 using PowerView.Service.Dtos;
 using PowerView.Service.Mappers;
+using PowerView.Service.EventHub;
 
 namespace PowerView.Service.Controllers;
 
@@ -17,11 +18,13 @@ public class SettingsImportsController : ControllerBase
 {
     private readonly ILogger logger;
     private readonly IImportRepository importRepository;
+    private readonly IHub hub;
 
-    public SettingsImportsController(ILogger<SettingsImportsController> logger, IImportRepository importRepository)
+    public SettingsImportsController(ILogger<SettingsImportsController> logger, IImportRepository importRepository, IHub hub)
     {
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
         this.importRepository = importRepository ?? throw new ArgumentNullException(nameof(importRepository));
+        this.hub = hub ?? throw new ArgumentNullException(nameof(hub));
     }
 
     [HttpGet("")]
@@ -66,6 +69,7 @@ public class SettingsImportsController : ControllerBase
             return StatusCode(StatusCodes.Status409Conflict, "Import label already exists");
         }
 
+        hub.SignalImports();
         return StatusCode(StatusCodes.Status204NoContent);
     }
 
@@ -85,7 +89,11 @@ public class SettingsImportsController : ControllerBase
         [BindRequired, FromRoute, StringLength(25, MinimumLength = 1)] string label,
         [BindRequired, FromBody] ImportEnableDto dto)
     {
-        importRepository.SetEnabled(label, dto.Enabled.Value);
+        var enabled = dto.Enabled.Value;
+
+        importRepository.SetEnabled(label, enabled);
+
+        if (enabled) hub.SignalImports();
 
         return NoContent();
     }

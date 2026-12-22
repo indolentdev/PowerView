@@ -12,6 +12,7 @@ using PowerView.Model;
 using PowerView.Model.Repository;
 using PowerView.Service.Dtos;
 using PowerView.Service.Mappers;
+using PowerView.Service.EventHub;
 
 namespace PowerView.Service.IntegrationTest;
 
@@ -21,11 +22,13 @@ public class SettingsImportsControllerTest
     private WebApplicationFactory<TestProgram> application;
     private HttpClient httpClient;
     private Mock<IImportRepository> importRepository;
+    private Mock<IHub> hub;
 
     [SetUp]
     public void SetUp()
     {
         importRepository = new Mock<IImportRepository>();
+        hub = new Mock<IHub>();
 
         application = new WebApplicationFactory<TestProgram>()
             .WithWebHostBuilder(builder =>
@@ -33,6 +36,7 @@ public class SettingsImportsControllerTest
                 builder.ConfigureServices((ctx, sc) =>
                 {
                     sc.AddSingleton(importRepository.Object);
+                    sc.AddSingleton(hub.Object);
                 });
             });
 
@@ -65,6 +69,7 @@ public class SettingsImportsControllerTest
         AssertImport(import1, json.imports[0]);
         AssertImport(import2, json.imports[1]);
         importRepository.Verify(cbr => cbr.GetImports());
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -88,6 +93,8 @@ public class SettingsImportsControllerTest
         importRepository.Verify(ir => ir.AddImport(It.Is<Import>(i =>
           i.Label == import.Label && i.Channel == import.Channel && i.Currency.ToString().ToUpperInvariant() == import.Currency &&
           DateTimeMapper.Map(i.FromTimestamp) == import.FromTimestamp && i.CurrentTimestamp == null && i.Enabled)));
+        hub.Verify(x => x.SignalImports());
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -101,6 +108,7 @@ public class SettingsImportsControllerTest
 
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -115,6 +123,7 @@ public class SettingsImportsControllerTest
 
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -136,6 +145,7 @@ public class SettingsImportsControllerTest
 
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Conflict));
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -149,6 +159,7 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NoContent));
         importRepository.Verify(ir => ir.DeleteImport("TheLabel"));
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -162,15 +173,18 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         importRepository.Verify(ir => ir.DeleteImport(It.IsAny<string>()), Times.Never);
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
-    public async Task Enable()
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task Enable(bool enabled)
     {
         // Arrange
         var import = new
         {
-            Enabled = true
+            Enabled = enabled
         };
         var content = JsonContent.Create(import);
 
@@ -180,6 +194,8 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.NoContent));
         importRepository.Verify(ir => ir.SetEnabled(It.Is<string>(p => p == "theLabel"), It.Is<bool>(p => p == import.Enabled)));
+        if (enabled) hub.Verify(x => x.SignalImports());
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -194,6 +210,7 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         importRepository.Verify(ir => ir.SetEnabled(It.IsAny<string>(), It.IsAny<bool>()), Times.Never);
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -212,6 +229,7 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         importRepository.Verify(ir => ir.SetEnabled(It.IsAny<string>(), It.IsAny<bool>()), Times.Never);
+        hub.VerifyNoOtherCalls();
     }
 
     [Test]
@@ -227,6 +245,7 @@ public class SettingsImportsControllerTest
         // Assert
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         importRepository.Verify(ir => ir.SetEnabled(It.IsAny<string>(), It.IsAny<bool>()), Times.Never);
+        hub.VerifyNoOtherCalls();
     }
 
     private void AssertImport(Import import, TestImportDto dto)
