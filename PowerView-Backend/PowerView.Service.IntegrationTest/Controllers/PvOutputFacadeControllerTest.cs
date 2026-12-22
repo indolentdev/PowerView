@@ -312,7 +312,7 @@ public class PvOutputFacadeControllerTest
     }
 
     [Test]
-    public void AddStatusPostThrows()
+    public async Task AddStatusPostThrows()
     {
         // Arrange
         var httpMessageHandler = SetupHttpClientFactory();
@@ -321,7 +321,7 @@ public class PvOutputFacadeControllerTest
         var content = new StringContent("TheRequestBody", Encoding.UTF8, "custom/content-request");
 
         // Act & Assert
-        Assert.ThrowsAsync<InvalidOperationException>(() => httpClient.PostAsync($"service/r2/addstatus.jsp", content));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => httpClient.PostAsync($"service/r2/addstatus.jsp", content));
     }
 
     private Mock<Func<HttpRequestMessage, CancellationToken, HttpResponseMessage>> SetupHttpClientFactory(HttpStatusCode statusCode, string contentType = null, byte[] responseBodyContent = null)

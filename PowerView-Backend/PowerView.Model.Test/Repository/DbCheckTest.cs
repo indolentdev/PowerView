@@ -12,7 +12,6 @@ namespace PowerView.Model.Test.Repository
     public class DbCheckTest : DbTestFixtureWithDbFile
     {
         [Test]
-        [Order(1)]
         public void CheckDatabaseOk()
         {
             // Arrange
@@ -26,7 +25,7 @@ namespace PowerView.Model.Test.Repository
         }
 
         [Test]
-        [Order(2)]
+        [DependsOnTest(nameof(CheckDatabaseOk))]
         public void CheckDatabaseCorrupted()
         {
             // Arrange

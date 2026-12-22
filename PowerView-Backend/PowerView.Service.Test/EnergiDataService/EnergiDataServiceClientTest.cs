@@ -34,7 +34,7 @@ public class EnergiDataServiceClientTest
     }
 
     [Test]
-    public void GetElectricityAmountsThrows()
+    public async Task GetElectricityAmountsThrows()
     {
         // Arrange
         var dateTime = new DateTime(2023, 04, 18, 22, 13, 22, DateTimeKind.Utc);
@@ -45,13 +45,13 @@ public class EnergiDataServiceClientTest
         var target = CreateTarget();
 
         // Act
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(DateTime.Now, timeSpan, priceArea));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified), timeSpan, priceArea));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.Zero, priceArea));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.FromMilliseconds(-1), priceArea));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.FromDays(7).Add(TimeSpan.FromMilliseconds(1)), priceArea));
-        Assert.ThrowsAsync<ArgumentNullException>(() => target.GetElectricityAmounts(dateTime, timeSpan, null));
-        Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, timeSpan, string.Empty));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(DateTime.Now, timeSpan, priceArea));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(DateTime.SpecifyKind(DateTime.Now, DateTimeKind.Unspecified), timeSpan, priceArea));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.Zero, priceArea));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.FromMilliseconds(-1), priceArea));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, TimeSpan.FromDays(7).Add(TimeSpan.FromMilliseconds(1)), priceArea));
+        await Assert.ThrowsAsync<ArgumentNullException>(() => target.GetElectricityAmounts(dateTime, timeSpan, null));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => target.GetElectricityAmounts(dateTime, timeSpan, string.Empty));
     }
 
     [Test]
@@ -217,7 +217,7 @@ public class EnergiDataServiceClientTest
     }
 
     [Test]
-    public void GetElectricityAmountsRecordsHttpErrorThrows()
+    public async Task GetElectricityAmountsRecordsHttpErrorThrows()
     {
         // Arrange
         var dateTime = new DateTime(2025, 09, 30, 22, 00, 00, DateTimeKind.Utc);
@@ -228,11 +228,11 @@ public class EnergiDataServiceClientTest
         var target = CreateTarget();
 
         // Act & Assert
-        Assert.ThrowsAsync<EnergiDataServiceClientException>(() => target.GetElectricityAmounts(dateTime, timeSpan, priceArea));
+        await Assert.ThrowsAsync<EnergiDataServiceClientException>(() => target.GetElectricityAmounts(dateTime, timeSpan, priceArea));
     }
 
     [Test]
-    public void GetElectricityAmountsRecordsBadJsonThrows()
+    public async Task GetElectricityAmountsRecordsBadJsonThrows()
     {
         // Arrange
         var dateTime = new DateTime(2025, 09, 30, 22, 00, 00, DateTimeKind.Utc);
@@ -243,7 +243,7 @@ public class EnergiDataServiceClientTest
         var target = CreateTarget();
 
         // Act & Assert
-        Assert.ThrowsAsync<EnergiDataServiceClientException>(() => target.GetElectricityAmounts(dateTime, timeSpan, priceArea));
+        await Assert.ThrowsAsync<EnergiDataServiceClientException>(() => target.GetElectricityAmounts(dateTime, timeSpan, priceArea));
     }
 
     private (Mock<Func<HttpRequestMessage, CancellationToken, HttpResponseMessage>> Handler, HttpClient HttpClient) SetupHttpClientFactory(string responseContent)

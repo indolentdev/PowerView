@@ -350,7 +350,7 @@ namespace PowerView.Service.Test.Mappers
 
         private static Stream GetStream(object dto)
         {
-            return GetStream(Newtonsoft.Json.JsonConvert.SerializeObject(dto));
+            return GetStream(System.Text.Json.JsonSerializer.Serialize(dto));
         }
 
         private static Stream GetStream(string s)
