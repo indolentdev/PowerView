@@ -3,8 +3,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatInputModule } from '@angular/material/input';
@@ -34,14 +33,7 @@ describe('HistoryStatusComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [HistoryStatusTableComponent, HistoryStatusComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterTestingModule.withRoutes([]),
+    imports: [HistoryStatusTableComponent, HistoryStatusComponent, RouterTestingModule.withRoutes([]),
         FormsModule,
         ReactiveFormsModule,
         BrowserAnimationsModule,
@@ -52,6 +44,7 @@ describe('HistoryStatusComponent', () => {
         MatDatepickerModule,
         MatMomentDateModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: HistoryDataService, useValue: instance(historyDataService) },
         provideHttpClient(withInterceptorsFromDi()),

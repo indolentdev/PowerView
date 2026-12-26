@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
@@ -29,17 +28,11 @@ describe('SettingsSerieColorsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    imports: [SettingsSeriesColorsComponent, SettingsSeriesColorsTableComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        MatTableModule,
+    imports: [SettingsSeriesColorsComponent, SettingsSeriesColorsTableComponent, MatTableModule,
         
         MatSnackBarModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: SettingsService, useValue: instance(settingsService) },
         { provide: MatSnackBar, useValue: instance(snackBar) },

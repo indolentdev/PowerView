@@ -18,9 +18,9 @@ import { LoadingBarModule } from '@ngx-loading-bar/core';
 export class AppComponent {
   constructor(private log: NGXLogger, public translate: TranslateService) {
     translate.addLangs(['en', 'da']);
-    translate.setDefaultLang('en');
+    translate.setFallbackLang('en');
 
-    const browserLang = translate.getBrowserLang();
+    const browserLang = translate.getBrowserLang() ?? 'en';
     this.log.info("Browser language:", browserLang);
     var lang = browserLang.match(/en|da/) ? browserLang : 'en';
     this.log.info("Applying language:", lang);

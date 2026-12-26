@@ -9,8 +9,7 @@ import { ProfilePageNameSet } from '../../model/profilePageNameSet';
 
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../app.config";
+import { translateProviders } from "../../app.config";
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -35,17 +34,11 @@ describe('TopComponent', () => {
     menuService = mock(MenuService);
 
     TestBed.configureTestingModule({
-    imports: [TopComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterModule.forRoot(routes, {}),
+    imports: [TopComponent, RouterModule.forRoot(routes, {}),
         MatMenuModule,
         MatButtonModule],
     providers: [
+        ...translateProviders(),
         { provide: APP_BASE_HREF, useValue: '/' },
         { provide: NGXLogger, useValue: instance(log) },
         { provide: MenuService, useValue: instance(menuService) },

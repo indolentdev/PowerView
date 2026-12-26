@@ -6,8 +6,7 @@ import { MatDialogRef } from '@angular/material/dialog';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../app.config";
+import { translateProviders } from "../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatInputModule } from '@angular/material/input';
@@ -30,14 +29,7 @@ describe('ConfirmComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [ConfirmComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterTestingModule.withRoutes([]),
+    imports: [ConfirmComponent, RouterTestingModule.withRoutes([]),
         FormsModule,
         ReactiveFormsModule,
         MatDialogModule,
@@ -49,6 +41,7 @@ describe('ConfirmComponent', () => {
         MatDatepickerModule,
         MatMomentDateModule],
     providers: [
+        ...translateProviders(),
         { provide: MatDialogRef, useValue: {} },
         { provide: MAT_DIALOG_DATA, useValue: {} },
         provideHttpClient(withInterceptorsFromDi()),

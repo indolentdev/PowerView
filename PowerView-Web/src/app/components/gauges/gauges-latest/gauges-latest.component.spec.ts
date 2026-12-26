@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 import { MatTableModule } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { of } from 'rxjs';
@@ -22,15 +21,9 @@ describe('GaugesLatestComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    imports: [GaugesLatestComponent, GaugesTableComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        MatTableModule],
+    imports: [GaugesLatestComponent, GaugesTableComponent, MatTableModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: GaugesService, useValue: instance(gaugesService) },
         provideHttpClient(withInterceptorsFromDi()),

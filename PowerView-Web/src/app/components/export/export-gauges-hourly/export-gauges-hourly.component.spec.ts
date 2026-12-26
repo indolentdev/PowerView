@@ -3,8 +3,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatInputModule } from '@angular/material/input';
@@ -32,14 +31,7 @@ describe('ExportGuagesHourlyComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [ExportGaugesHourlyComponent, ExportComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterTestingModule.withRoutes([]),
+    imports: [ExportGaugesHourlyComponent, ExportComponent, RouterTestingModule.withRoutes([]),
         ReactiveFormsModule,
         BrowserAnimationsModule,
         MatInputModule,
@@ -48,6 +40,7 @@ describe('ExportGuagesHourlyComponent', () => {
         MatDatepickerModule,
         MatMomentDateModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: ExportService, useValue: instance(exportService) },
         provideHttpClient(withInterceptorsFromDi()),

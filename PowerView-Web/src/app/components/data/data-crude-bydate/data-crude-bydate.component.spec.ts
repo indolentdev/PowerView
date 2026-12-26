@@ -4,8 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatInputModule } from '@angular/material/input';
@@ -38,14 +37,7 @@ describe('DataCrudeByDateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [DataCrudeTableComponent, DataCrudeBydateTableComponent, DataCrudeByDateComponent, ConfirmComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterTestingModule.withRoutes([]),
+    imports: [DataCrudeTableComponent, DataCrudeBydateTableComponent, DataCrudeByDateComponent, ConfirmComponent, RouterTestingModule.withRoutes([]),
         FormsModule,
         ReactiveFormsModule,
         BrowserAnimationsModule,
@@ -56,6 +48,7 @@ describe('DataCrudeByDateComponent', () => {
         MatDatepickerModule,
         MatMomentDateModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: LabelsService, useValue: instance(labelsService) },
         { provide: MatSnackBar, useValue: instance(snackBar) },

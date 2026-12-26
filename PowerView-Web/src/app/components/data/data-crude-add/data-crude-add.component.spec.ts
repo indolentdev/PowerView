@@ -3,8 +3,8 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
+import { TranslateService } from '@ngx-translate/core';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatInputModule } from '@angular/material/input';
@@ -19,7 +19,6 @@ import { of } from 'rxjs';
 import { LabelsService } from '../../../services/labels.service';
 import { CrudeDataService } from 'src/app/services/crude-data.service';
 import { ObisTranslateService } from 'src/app/services/obis-translate.service';
-import { TranslateService } from '@ngx-translate/core';
 
 import { mock, instance, when, verify, anyString } from 'ts-mockito';
 
@@ -39,14 +38,7 @@ describe('DataCrudeAddComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [DataCrudeTableComponent, DataCrudeAddComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterTestingModule.withRoutes([]),
+    imports: [DataCrudeTableComponent, DataCrudeAddComponent, RouterTestingModule.withRoutes([]),
         ReactiveFormsModule,
         BrowserAnimationsModule,
         MatInputModule,
@@ -56,6 +48,7 @@ describe('DataCrudeAddComponent', () => {
         MatMomentDateModule,
         MatSnackBarModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: LabelsService, useValue: instance(labelsService) },
         { provide: CrudeDataService, useValue: instance(crudeDataService) },

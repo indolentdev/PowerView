@@ -2,8 +2,7 @@ import { Component, OnInit,ViewChild, Input } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.config";
+import { translateProviders } from "../../../app.config";
 import { MatTableModule } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { of } from 'rxjs';
@@ -23,14 +22,9 @@ describe('ProfileGraphComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    imports: [TestHostComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        })],
+    imports: [TestHostComponent, ],
     providers: [
+        ...translateProviders(),
         provideHighcharts({ modules: () => [import('highcharts/esm/highcharts-more')] }),
         { provide: NGXLogger, useValue: instance(log) },
         provideHttpClient(withInterceptorsFromDi()),

@@ -4,8 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
-import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../../app.config";
+import { translateProviders } from "../../../../app.config";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -40,14 +39,7 @@ describe('SettingsImportComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent, SettingsImportComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        FormsModule,
+    imports: [SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent, SettingsImportComponent, FormsModule,
         ReactiveFormsModule,
         BrowserAnimationsModule,
         ReactiveFormsModule,
@@ -61,6 +53,7 @@ describe('SettingsImportComponent', () => {
         MatDatepickerModule,
         MatMomentDateModule],
     providers: [
+        ...translateProviders(),
         { provide: NGXLogger, useValue: instance(log) },
         { provide: SettingsService, useValue: instance(settingsService) },
         { provide: MatSnackBar, useValue: instance(snackBar) },

@@ -5,11 +5,11 @@ import { NGXLogger } from 'ngx-logger';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed, waitForAsync } from '@angular/core/testing';
-import { TranslateLoader, TranslateModule, TranslateService } from "@ngx-translate/core";
+import { TranslateService } from '@ngx-translate/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
 import { TopComponent } from './components/top/top.component';
-import { HttpLoaderFactory } from "./app.config";
+import { translateProviders } from "./app.config";
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -33,20 +33,13 @@ describe('AppComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    imports: [AppComponent, TopComponent, TranslateModule.forRoot({
-            loader: {
-                provide: TranslateLoader,
-                useFactory: HttpLoaderFactory,
-                deps: [HttpClient]
-            }
-        }),
-        RouterModule.forRoot(routes, {}),
+    imports: [AppComponent, TopComponent, RouterModule.forRoot(routes, {}),
         MatMenuModule,
         MatButtonModule,
         MatTableModule,
         LoadingBarModule],
     providers: [
-        TranslateService,
+        ...translateProviders(),
         { provide: APP_BASE_HREF, useValue: '/' },
         { provide: NGXLogger, useValue: instance(log) },
         provideHttpClient(withInterceptorsFromDi()),

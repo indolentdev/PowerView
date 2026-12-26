@@ -1,11 +1,11 @@
 import { ApplicationConfig, LOCALE_ID, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
-import { HttpClient, HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideHighcharts } from 'highcharts-angular';
 import { LoggerModule, NgxLoggerLevel } from 'ngx-logger';
 import { provideLoadingBarInterceptor } from '@ngx-loading-bar/http-client';
@@ -19,10 +19,9 @@ import { routes } from './app.routes';
 registerLocaleData(localeDa);
 registerLocaleData(localeEnGB);
 
-// AoT requires an exported function for factories
-export function HttpLoaderFactory(httpClient: HttpClient) {
-  return new TranslateHttpLoader(httpClient);
-}
+export const translateProviders = () => [
+  provideTranslateService({ loader: provideTranslateHttpLoader() })
+];
 
 export class DynamicLocaleId extends String {
   constructor(protected service: TranslateService) {
@@ -30,7 +29,7 @@ export class DynamicLocaleId extends String {
   }
 
   toString() {
-    return this.service.currentLang;
+    return this.service.currentLang() ?? '';
   }
 }
 
@@ -49,10 +48,8 @@ export const appConfig: ApplicationConfig = {
       ? [{ provide: HTTP_INTERCEPTORS, useClass: MockHttpInterceptor, multi: true }]
       : []),
     { provide: LOCALE_ID, useClass: DynamicLocaleId, deps: [TranslateService] },
+    ...translateProviders(),
     importProvidersFrom(
-      TranslateModule.forRoot({
-        loader: { provide: TranslateLoader, useFactory: HttpLoaderFactory, deps: [HttpClient] }
-      }),
       LoggerModule.forRoot({ level: NgxLoggerLevel.DEBUG }),
       MatMomentDateModule
     )
