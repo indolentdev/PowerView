@@ -9,11 +9,14 @@ import { mkConfig, generateCsv, download } from 'export-to-csv';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { ExportCostBreakdownComponent } from '../export-cost-breakdown/export-cost-breakdown.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
   selector: 'app-export-cost-breakdown-quarterly',
   templateUrl: './export-cost-breakdown-quarterly.component.html',
   styleUrl: './export-cost-breakdown-quarterly.component.css',
-  standalone: false
+  imports: [TranslatePipe, ExportCostBreakdownComponent]
 })
 export class ExportCostBreakdownQuarterlyComponent {
 

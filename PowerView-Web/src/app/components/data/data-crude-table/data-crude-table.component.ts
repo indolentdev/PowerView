@@ -4,11 +4,18 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { CrudeValue } from '../../../model/crudeValue';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+import { ScalerPipe } from '../../../pipes/scaler.pipe';
+
 @Component({
     selector: 'app-data-crude-table',
     templateUrl: './data-crude-table.component.html',
     styleUrls: ['./data-crude-table.component.css'],
-    standalone: false
+    imports: [ScalerPipe, TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class DataCrudeTableComponent implements OnInit, OnChanges {
 

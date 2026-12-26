@@ -9,13 +9,19 @@ import { GaugeValueGroupSet } from '../../../model/gaugeValueGroupSet';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { GaugesTableComponent } from '../gauges-table/gauges-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 const dateParam = "date";
 
 @Component({
     selector: 'app-gauges-bydate',
     templateUrl: './gauges-bydate.component.html',
     styleUrls: ['./gauges-bydate.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatDatepickerModule, GaugesTableComponent]
 })
 export class GaugesBydateComponent implements OnInit {
   minDate = moment("2010-01-01T00:00:00Z");

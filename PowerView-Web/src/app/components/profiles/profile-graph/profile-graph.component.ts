@@ -3,24 +3,22 @@ import { formatNumber } from '@angular/common';
 import { NGXLogger } from 'ngx-logger';
 import { TranslateService } from '@ngx-translate/core';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
-import * as Highcharts from 'highcharts';
-import more from 'highcharts/highcharts-more';
+import Highcharts from 'highcharts/esm/highcharts';
 import { Profile } from '../../../model/profile';
 import { ProfileSerie } from '../../../model/profileSerie';
 
 import { Moment } from 'moment'
 import moment from 'moment';
 
-more(Highcharts);
+import { HighchartsChartComponent } from 'highcharts-angular';
 
 @Component({
     selector: 'app-profile-graph',
     templateUrl: './profile-graph.component.html',
     styleUrls: ['./profile-graph.component.css'],
-    standalone: false
+    imports: [HighchartsChartComponent]
 })
 export class ProfileGraphComponent implements OnInit {
-  Highcharts = Highcharts;
   chartOptions: any;
 
   private decimalSep: string;

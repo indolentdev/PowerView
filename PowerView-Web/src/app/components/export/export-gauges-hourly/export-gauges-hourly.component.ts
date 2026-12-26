@@ -9,11 +9,14 @@ import { mkConfig, generateCsv, download } from 'export-to-csv';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { ExportComponent } from '../export/export.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-export-gauges-hourly',
     templateUrl: './export-gauges-hourly.component.html',
     styleUrls: ['./export-gauges-hourly.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ExportComponent]
 })
 export class ExportGaugesHourlyComponent implements OnInit {
 

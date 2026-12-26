@@ -12,6 +12,16 @@ import { ProfileTotalValue } from '../../../model/profileTotalValue';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { ProfileGraphComponent } from '../profile-graph/profile-graph.component';
+import { ProfileTotalTableComponent } from '../profile-total-table/profile-total-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatTooltipModule } from '@angular/material/tooltip';
 const pageParam = "page";
 const startTimeParam = "startTime";
 
@@ -19,7 +29,7 @@ const startTimeParam = "startTime";
     selector: 'app-profile',
     templateUrl: './profile.component.html',
     styleUrls: ['./profile.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, MatDatepickerModule, MatTooltipModule, ProfileGraphComponent, ProfileTotalTableComponent]
 })
 export class ProfileComponent implements OnInit, OnDestroy {
   page: string;

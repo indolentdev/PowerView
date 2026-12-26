@@ -9,7 +9,7 @@ import { TranslateLoader, TranslateModule, TranslateService } from "@ngx-transla
 import { RouterModule, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
 import { TopComponent } from './components/top/top.component';
-import { HttpLoaderFactory } from "./app.module";
+import { HttpLoaderFactory } from "./app.config";
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -33,11 +33,7 @@ describe('AppComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        AppComponent,
-        TopComponent
-    ],
-    imports: [TranslateModule.forRoot({
+    imports: [AppComponent, TopComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,

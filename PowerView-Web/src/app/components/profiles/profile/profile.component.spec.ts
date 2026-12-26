@@ -4,7 +4,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.module";
+import { HttpLoaderFactory } from "../../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonModule } from '@angular/material/button';
@@ -25,7 +25,6 @@ import { mock, instance, when, verify } from 'ts-mockito';
 
 import { ProfileDayComponent } from '../profile-day/profile-day.component';
 import { ProfileGraphComponent } from '../profile-graph/profile-graph.component';
-import { HighchartsChartModule } from 'highcharts-angular';
 import { ProfileTotalTableComponent } from '../profile-total-table/profile-total-table.component';
 
 import { ProfileComponent } from './profile.component';
@@ -39,12 +38,7 @@ describe('ProfileComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        ProfileComponent,
-        ProfileTotalTableComponent,
-        ProfileGraphComponent
-    ],
-    imports: [TranslateModule.forRoot({
+    imports: [ProfileComponent, ProfileTotalTableComponent, ProfileGraphComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,
@@ -60,8 +54,7 @@ describe('ProfileComponent', () => {
         MatTooltipModule,
         MatSortModule,
         MatDatepickerModule,
-        MatMomentDateModule,
-        HighchartsChartModule],
+        MatMomentDateModule],
     providers: [
         { provide: NGXLogger, useValue: instance(log) },
         { provide: ProfileService, useValue: instance(profileService) },

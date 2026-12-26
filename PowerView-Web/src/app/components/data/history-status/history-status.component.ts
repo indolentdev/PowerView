@@ -11,11 +11,14 @@ import { HistoryStatus } from 'src/app/model/historyStatus';
 import { Moment } from 'moment'
 import * as moment from 'moment';
 
+import { HistoryStatusTableComponent } from '../history-status-table/history-status-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-history-status',
     templateUrl: './history-status.component.html',
     styleUrls: ['./history-status.component.css'],
-    standalone: false
+    imports: [TranslatePipe, HistoryStatusTableComponent]
 })
 export class HistoryStatusComponent {
 

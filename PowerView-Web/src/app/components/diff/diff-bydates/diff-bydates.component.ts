@@ -9,6 +9,12 @@ import { DiffValueSet } from '../../../model/diffValueSet';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { DiffTableComponent } from '../diff-table/diff-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 const fromParam = "from";
 const toParam = "to";
 
@@ -16,7 +22,7 @@ const toParam = "to";
     selector: 'app-diff-bydates',
     templateUrl: './diff-bydates.component.html',
     styleUrls: ['./diff-bydates.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatDatepickerModule, DiffTableComponent]
 })
 export class DiffBydatesComponent implements OnInit {
   minDateFrom = moment("2010-01-01T00:00:00Z");

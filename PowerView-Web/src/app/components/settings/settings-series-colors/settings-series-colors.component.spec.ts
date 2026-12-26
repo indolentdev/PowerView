@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.module";
+import { HttpLoaderFactory } from "../../../app.config";
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
@@ -10,7 +10,6 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
-import { ColorPickerModule } from 'ngx-color-picker';
 import { NGXLogger } from 'ngx-logger';
 import { of } from 'rxjs';
 import { SettingsService } from '../../../services/settings.service';
@@ -30,11 +29,7 @@ describe('SettingsSerieColorsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        SettingsSeriesColorsComponent,
-        SettingsSeriesColorsTableComponent
-    ],
-    imports: [TranslateModule.forRoot({
+    imports: [SettingsSeriesColorsComponent, SettingsSeriesColorsTableComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,
@@ -42,7 +37,7 @@ describe('SettingsSerieColorsComponent', () => {
             }
         }),
         MatTableModule,
-        ColorPickerModule,
+        
         MatSnackBarModule],
     providers: [
         { provide: NGXLogger, useValue: instance(log) },

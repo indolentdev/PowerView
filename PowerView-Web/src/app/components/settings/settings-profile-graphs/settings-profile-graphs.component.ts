@@ -9,11 +9,20 @@ import { MenuService } from '../../../services/menu.service';
 import { ProfileGraph } from '../../../model/profileGraph';
 import { ProfileGraphSerieSet } from '../../../model/profileGraphSerieSet';
 
+import { SettingsProfileGraphsTableComponent } from '../settings-profile-graphs-table/settings-profile-graphs-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-profile-graphs',
     templateUrl: './settings-profile-graphs.component.html',
     styleUrls: ['./settings-profile-graphs.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsProfileGraphsTableComponent]
 })
 export class SettingsProfileGraphsComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

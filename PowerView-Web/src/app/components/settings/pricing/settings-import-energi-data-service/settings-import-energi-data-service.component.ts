@@ -6,11 +6,20 @@ import { ImportCreate } from '../../../../model/importCreate';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+
 @Component({
     selector: 'app-settings-import-energi-data-service',
     templateUrl: './settings-import-energi-data-service.component.html',
     styleUrls: ['./settings-import-energi-data-service.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatDatepickerModule]
 })
 export class SettingsImportEnergiDataServiceComponent {
   channels = [ 'DK1', 'DK2' ]; // TODO Get these from the server..

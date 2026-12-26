@@ -9,11 +9,19 @@ import { SettingsService, AddDisconnectRuleError, TestEmailRecipientError } from
 import { EmailRecipient } from '../../../model/emailRecipient';
 import { EmailRecipientSet } from '../../../model/emailRecipientSet';
 
+import { SettingsRecipientsTableComponent } from '../settings-recipients-table/settings-recipients-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-recipients',
     templateUrl: './settings-recipients.component.html',
     styleUrls: ['./settings-recipients.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, SettingsRecipientsTableComponent]
 })
 export class SettingsRecipientsComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

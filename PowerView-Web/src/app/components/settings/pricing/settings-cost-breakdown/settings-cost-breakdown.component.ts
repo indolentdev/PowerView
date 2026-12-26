@@ -10,11 +10,23 @@ import { CostBreakdown } from '../../../../model/costBreakdown';
 import { CostBreakdownEntry } from '../../../../model/costBreakdownEntry';
 import { CostBreakdownWithPeriod } from '../../../../model/costBreakdownWithPeriod';
 
+import { SettingsCostBreakdownTableComponent } from '../settings-cost-breakdown-table/settings-cost-breakdown-table.component';
+import { SettingsCostBreakdownEntryTableComponent } from '../settings-cost-breakdown-entry-table/settings-cost-breakdown-entry-table.component';
+import { SettingsCostBreakdownEntryComponent } from '../settings-cost-breakdown-entry/settings-cost-breakdown-entry.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-cost-breakdown',
     templateUrl: './settings-cost-breakdown.component.html',
     styleUrls: ['./settings-cost-breakdown.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsCostBreakdownTableComponent, SettingsCostBreakdownEntryTableComponent, SettingsCostBreakdownEntryComponent]
 })
 export class SettingsCostBreakdownComponent {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

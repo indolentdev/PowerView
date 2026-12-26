@@ -5,11 +5,17 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { GaugeValueGroup } from '../../../model/gaugeValueGroup';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
 @Component({
     selector: 'app-gauges-table',
     templateUrl: './gauges-table.component.html',
     styleUrls: ['./gauges-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, DecimalPipe, MatTableModule, MatSortModule]
 })
 export class GaugesTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'timestamp', 'gaugeValue', 'unit', 'deviceId'];

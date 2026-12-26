@@ -13,11 +13,21 @@ import { CrudeValue } from 'src/app/model/crudeValue';
 import { Moment } from 'moment'
 import * as moment from 'moment';
 
+import { DataCrudeTableComponent } from '../data-crude-table/data-crude-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-data-crude-add',
     templateUrl: './data-crude-add.component.html',
     styleUrls: ['./data-crude-add.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, DataCrudeTableComponent]
 })
 export class DataCrudeAddComponent implements OnInit {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

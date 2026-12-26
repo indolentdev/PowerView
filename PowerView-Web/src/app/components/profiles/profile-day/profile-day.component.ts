@@ -4,11 +4,13 @@ import { NGXLogger } from 'ngx-logger';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { ProfileComponent } from '../profile/profile.component';
+
 @Component({
     selector: 'app-profile-day',
     templateUrl: './profile-day.component.html',
     styleUrls: ['./profile-day.component.css'],
-    standalone: false
+    imports: [ProfileComponent]
 })
 export class ProfileDayComponent implements OnInit {
   dpMaxStartTime: Moment;

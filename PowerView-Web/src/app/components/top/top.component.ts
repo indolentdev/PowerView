@@ -2,11 +2,16 @@ import { Component, OnInit } from '@angular/core';
 import { NGXLogger } from 'ngx-logger';
 import { MenuService } from '../../services/menu.service';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { RouterLink } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-top',
     templateUrl: './top.component.html',
     styleUrls: ['./top.component.css'],
-    standalone: false
+    imports: [TranslatePipe, RouterLink, MatMenuModule, MatButtonModule]
 })
 export class TopComponent implements OnInit {
   dayProfilePages: string[];

@@ -6,11 +6,16 @@ import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { DisconnectRuleSet } from '../../../model/disconnectRuleSet';
 import { DisconnectRule } from '../../../model/disconnectRule';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-relay-controls-table',
     templateUrl: './settings-relay-controls-table.component.html',
     styleUrls: ['./settings-relay-controls-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsRelayControlsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['nameSerie', 'evaluationSerie', 'durationMinutes', 'disconnectToConnectValue', 'connectToDisconnectValue', 'actions'];

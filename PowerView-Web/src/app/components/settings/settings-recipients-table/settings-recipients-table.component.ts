@@ -6,11 +6,16 @@ import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { EmailRecipientSet } from '../../../model/emailRecipientSet';
 import { EmailRecipient } from '../../../model/emailRecipient';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-recipients-table',
     templateUrl: './settings-recipients-table.component.html',
     styleUrls: ['./settings-recipients-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsRecipientsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['name', 'emailAddress', 'actions'];

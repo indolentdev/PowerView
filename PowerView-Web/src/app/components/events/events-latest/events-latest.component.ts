@@ -3,11 +3,14 @@ import { NGXLogger } from 'ngx-logger';
 import { EventsService } from '../../../services/events.service';
 import { EventSet } from '../../../model/eventSet';
 
+import { EventsTableComponent } from '../events-table/events-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-events-latest',
     templateUrl: './events-latest.component.html',
     styleUrls: ['./events-latest.component.css'],
-    standalone: false
+    imports: [TranslatePipe, EventsTableComponent]
 })
 export class EventsLatestComponent implements OnInit {
 

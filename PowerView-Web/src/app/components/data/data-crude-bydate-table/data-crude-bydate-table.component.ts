@@ -13,11 +13,14 @@ import { CrudeValue } from '../../../model/crudeValue';
 import { Moment } from 'moment'
 import * as moment from 'moment';
 
+import { DataCrudeTableComponent } from '../data-crude-table/data-crude-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-data-crude-bydate-table',
     templateUrl: './data-crude-bydate-table.component.html',
     styleUrls: ['./data-crude-bydate-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DataCrudeTableComponent]
 })
 export class DataCrudeBydateTableComponent implements OnInit, OnChanges {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

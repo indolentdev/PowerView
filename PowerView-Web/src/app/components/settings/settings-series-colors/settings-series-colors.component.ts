@@ -5,11 +5,15 @@ import { TranslateService } from '@ngx-translate/core';
 import { SettingsService } from '../../../services/settings.service';
 import { SerieColorSet } from '../../../model/serieColorSet';
 
+import { SettingsSeriesColorsTableComponent } from '../settings-series-colors-table/settings-series-colors-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-series-colors',
     templateUrl: './settings-series-colors.component.html',
     styleUrls: ['./settings-series-colors.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatButtonModule, SettingsSeriesColorsTableComponent]
 })
 export class SettingsSeriesColorsComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

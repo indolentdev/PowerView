@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+
 @Component({
     selector: 'app-series-measure-kinds-table',
     templateUrl: './series-measure-kinds-table.component.html',
     styleUrls: ['./series-measure-kinds-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule]
 })
 export class SeriesMeasureKindsTableComponent implements OnInit {
   displayedColumns = ['name', 'associatedTo', 'description', 'hint'];

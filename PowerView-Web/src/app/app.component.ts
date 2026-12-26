@@ -5,11 +5,15 @@ import { NGXLogger } from 'ngx-logger';
 import { Moment } from 'moment'
 import * as moment from 'moment';
 
+import { TopComponent } from './components/top/top.component';
+import { RouterOutlet } from '@angular/router';
+import { LoadingBarModule } from '@ngx-loading-bar/core';
+
 @Component({
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
-    standalone: false
+    imports: [RouterOutlet, LoadingBarModule, TopComponent]
 })
 export class AppComponent {
   constructor(private log: NGXLogger, public translate: TranslateService) {

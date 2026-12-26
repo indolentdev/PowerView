@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { DefaultComponent } from './components/default/default.component';
 import { ProfileLast24hComponent } from './components/profiles/profile-last24h/profile-last24h.component';
 import { ProfileLast31dComponent } from './components/profiles/profile-last31d/profile-last31d.component';
@@ -33,7 +32,7 @@ import { SettingsSmtpComponent } from './components/settings/settings-smtp/setti
 import { SettingsMqttComponent } from './components/settings/settings-mqtt/settings-mqtt.component';
 import { HelpSeriesDescriptionsComponent } from './components/help/help-series-descriptions/help-series-descriptions.component';
 
-const routes: Routes = [
+export const routes: Routes = [
   { path: 'profile/last24h', component: ProfileLast24hComponent },
   { path: 'profile/day', component: ProfileDayComponent },
   { path: 'profile/last31d', component: ProfileLast31dComponent },
@@ -67,9 +66,3 @@ const routes: Routes = [
   { path: 'help/seriesdescriptions', component: HelpSeriesDescriptionsComponent },
   { path: '**', component: DefaultComponent },
 ];
-
-@NgModule({
-  imports: [ RouterModule.forRoot(routes, {}) ],  
-  exports: [ RouterModule ]
-})
-export class AppRoutingModule { }

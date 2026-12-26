@@ -6,11 +6,16 @@ import { CostBreakdown } from '../../../../model/costBreakdown';
 import { CostBreakdownPeriod } from 'src/app/model/costBreakdownPeriod';
 import { CostBreakdownWithPeriod } from 'src/app/model/costBreakdownWithPeriod';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-cost-breakdown-table',
     templateUrl: './settings-cost-breakdown-table.component.html',
     styleUrls: ['./settings-cost-breakdown-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsCostBreakdownTableComponent {
   displayedColumns = ['title', 'currency', 'vat', 'entries', 'actions'];

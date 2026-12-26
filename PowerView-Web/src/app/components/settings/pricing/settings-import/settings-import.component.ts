@@ -6,11 +6,15 @@ import { SettingsService, AddImportError, DeleteImportError } from '../../../../
 import { Import } from 'src/app/model/import';
 import { ImportCreate } from 'src/app/model/importCreate';
 
+import { SettingsImportEnergiDataServiceComponent } from '../settings-import-energi-data-service/settings-import-energi-data-service.component';
+import { SettingsImportTableComponent } from '../settings-import-table/settings-import-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-settings-import',
     templateUrl: './settings-import.component.html',
     styleUrls: ['./settings-import.component.css'],
-    standalone: false
+    imports: [TranslatePipe, SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent]
 })
 export class SettingsImportComponent {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

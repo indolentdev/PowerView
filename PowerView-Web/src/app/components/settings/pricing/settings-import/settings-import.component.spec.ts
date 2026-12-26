@@ -5,7 +5,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../../app.module";
+import { HttpLoaderFactory } from "../../../../app.config";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -40,12 +40,7 @@ describe('SettingsImportComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [
-        SettingsImportEnergiDataServiceComponent,
-        SettingsImportTableComponent,
-        SettingsImportComponent,
-    ],
-    imports: [TranslateModule.forRoot({
+    imports: [SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent, SettingsImportComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,

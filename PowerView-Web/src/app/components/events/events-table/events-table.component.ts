@@ -7,11 +7,16 @@ import { NGXLogger } from 'ngx-logger';
 import { EventSet } from '../../../model/eventSet';
 import { EventAmplificationLeak } from '../../../model/eventAmplificationLeak';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
 @Component({
     selector: 'app-events-table',
     templateUrl: './events-table.component.html',
     styleUrls: ['./events-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule]
 })
 export class EventsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['detectTimestamp', 'label', 'event', 'state', 'details' ];

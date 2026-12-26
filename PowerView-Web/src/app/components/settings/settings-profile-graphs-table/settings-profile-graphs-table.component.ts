@@ -4,11 +4,16 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { ProfileGraph } from '../../../model/profileGraph';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-profile-graphs-table',
     templateUrl: './settings-profile-graphs-table.component.html',
     styleUrls: ['./settings-profile-graphs-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsProfileGraphsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['title', 'interval', 'series', 'actions'];

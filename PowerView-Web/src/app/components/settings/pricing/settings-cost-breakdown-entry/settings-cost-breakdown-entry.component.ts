@@ -12,11 +12,19 @@ import { CostBreakdownEntry } from '../../../../model/costBreakdownEntry';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+
 @Component({
     selector: 'app-settings-cost-breakdown-entry',
     templateUrl: './settings-cost-breakdown-entry.component.html',
     styleUrls: ['./settings-cost-breakdown-entry.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatDatepickerModule]
 })
 export class SettingsCostBreakdownEntryComponent {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

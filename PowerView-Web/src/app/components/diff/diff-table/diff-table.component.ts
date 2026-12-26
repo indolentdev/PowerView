@@ -5,11 +5,17 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { DiffValueSet } from '../../../model/diffValueSet';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
 @Component({
     selector: 'app-diff-table',
     templateUrl: './diff-table.component.html',
     styleUrls: ['./diff-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, DecimalPipe, MatTableModule, MatSortModule]
 })
 export class DiffTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'from', 'to', 'value', 'unit'];

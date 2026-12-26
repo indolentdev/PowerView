@@ -9,6 +9,14 @@ import { ExportTitleSpec } from '../../../model/exportTitleSpec';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 const titleParam = "title";
 const fromParam = "from";
 const toParam = "to";
@@ -18,7 +26,7 @@ const decimalSeparatorParam = "decimalSeparator";
     selector: 'app-export-cost-breakdown',
     templateUrl: './export-cost-breakdown.component.html',
     styleUrls: ['./export-cost-breakdown.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatDatepickerModule]
 })
 export class ExportCostBreakdownComponent {
 

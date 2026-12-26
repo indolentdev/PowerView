@@ -8,6 +8,7 @@ import { Moment } from 'moment'
 import moment from 'moment';
 
 
+import { ProfileComponent } from '../profile/profile.component';
 @Injectable()
 export class DecadeCustomMomentDateAdapter extends MomentDateAdapter {
   format(date: Moment, displayFormat: Object): string {
@@ -26,7 +27,7 @@ export class DecadeCustomMomentDateAdapter extends MomentDateAdapter {
     providers: [
         { provide: DateAdapter, useClass: DecadeCustomMomentDateAdapter }
     ],
-    standalone: false
+    imports: [ProfileComponent]
 })
 export class ProfileDecadeComponent implements OnInit {
   dpMaxStartTime: Moment;

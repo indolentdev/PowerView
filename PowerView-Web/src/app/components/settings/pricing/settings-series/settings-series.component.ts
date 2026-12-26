@@ -13,11 +13,20 @@ import { SettingsService, AddGeneratorSeriesError, DeleteImportError } from '../
 import { Moment } from 'moment'
 import * as moment from 'moment';
 
+import { SettingsSeriesTableComponent } from '../settings-series-table/settings-series-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-series',
     templateUrl: './settings-series.component.html',
     styleUrls: ['./settings-series.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsSeriesTableComponent]
 })
 export class SettingsSeriesComponent {
   private snackBarRef: MatSnackBarRef<SimpleSnackBar>;

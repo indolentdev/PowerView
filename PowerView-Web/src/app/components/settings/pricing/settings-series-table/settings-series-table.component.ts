@@ -4,11 +4,16 @@ import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { GeneratorSeries } from '../../../../model/generatorSeries';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-series-table',
     templateUrl: './settings-series-table.component.html',
     styleUrls: ['./settings-series-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsSeriesTableComponent {
   displayedColumns = ['nameSeries', 'baseSeries', 'costBreakdownTitle', 'actions'];

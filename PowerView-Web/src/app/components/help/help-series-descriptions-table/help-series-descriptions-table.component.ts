@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { MatTableModule } from '@angular/material/table';
+
 @Component({
     selector: 'app-help-series-descriptions-table',
     templateUrl: './help-series-descriptions-table.component.html',
     styleUrls: ['./help-series-descriptions-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, MatTableModule]
 })
 export class HelpSeriesDescriptionsTableComponent implements OnInit {
   displayedColumns = ['name', 'measureKind', 'description', 'typicalUnits', 'hint'];

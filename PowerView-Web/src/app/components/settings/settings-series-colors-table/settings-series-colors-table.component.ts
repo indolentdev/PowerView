@@ -5,11 +5,17 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { SerieColorSet } from '../../../model/serieColorSet';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ColorPickerDirective } from 'ngx-color-picker';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-series-colors-table',
     templateUrl: './settings-series-colors-table.component.html',
     styleUrls: ['./settings-series-colors-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ColorPickerDirective, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsSeriesColorsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'color'];

@@ -9,6 +9,14 @@ import { SettingsService, AddDisconnectRuleError } from '../../../services/setti
 import { DisconnectRule } from '../../../model/disconnectRule';
 import { DisconnectRuleSet } from '../../../model/disconnectRuleSet';
 
+import { SettingsRelayControlsTableComponent } from '../settings-relay-controls-table/settings-relay-controls-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 /** Error when the parent is invalid */
 class CrossFieldErrorMatcher implements ErrorStateMatcher {
   isErrorState(control: UntypedFormControl | null, form: FormGroupDirective | NgForm | null): boolean {
@@ -20,7 +28,7 @@ class CrossFieldErrorMatcher implements ErrorStateMatcher {
     selector: 'app-settings-relay-controls',
     templateUrl: './settings-relay-controls.component.html',
     styleUrls: ['./settings-relay-controls.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsRelayControlsTableComponent]
 })
 export class SettingsRelayControlsComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

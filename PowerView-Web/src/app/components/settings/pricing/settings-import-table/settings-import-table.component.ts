@@ -4,11 +4,18 @@ import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { Import } from '../../../../model/import';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
 @Component({
     selector: 'app-settings-import-table',
     templateUrl: './settings-import-table.component.html',
     styleUrls: ['./settings-import-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule, MatCheckboxModule]
 })
 export class SettingsImportTableComponent {
 

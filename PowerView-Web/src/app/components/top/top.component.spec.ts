@@ -10,7 +10,7 @@ import { ProfilePageNameSet } from '../../model/profilePageNameSet';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../app.module";
+import { HttpLoaderFactory } from "../../app.config";
 import { RouterModule, Routes } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
@@ -35,8 +35,7 @@ describe('TopComponent', () => {
     menuService = mock(MenuService);
 
     TestBed.configureTestingModule({
-    declarations: [TopComponent],
-    imports: [TranslateModule.forRoot({
+    imports: [TopComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,

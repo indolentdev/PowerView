@@ -1,8 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-    name: 'scaler',
-    standalone: false
+    name: 'scaler'
 })
 export class ScalerPipe implements PipeTransform {
 

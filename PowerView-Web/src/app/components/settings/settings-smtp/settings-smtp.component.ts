@@ -6,11 +6,17 @@ import { TranslateService } from '@ngx-translate/core';
 import { SettingsService, SaveSmtpParamsError } from '../../../services/settings.service';
 import { SmtpParams } from '../../../model/smtpParams';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-smtp',
     templateUrl: './settings-smtp.component.html',
     styleUrls: ['./settings-smtp.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule]
 })
 export class SettingsSmtpComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

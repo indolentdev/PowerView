@@ -3,11 +3,14 @@ import { NGXLogger } from 'ngx-logger';
 import { GaugesService } from '../../../services/gauges.service';
 import { GaugeValueGroupSet } from '../../../model/gaugeValueGroupSet';
 
+import { GaugesTableComponent } from '../gauges-table/gauges-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+
 @Component({
     selector: 'app-guages-latest',
     templateUrl: './gauges-latest.component.html',
     styleUrls: ['./gauges-latest.component.css'],
-    standalone: false
+    imports: [TranslatePipe, GaugesTableComponent]
 })
 export class GaugesLatestComponent implements OnInit {
   gaugeValueGroupSet: GaugeValueGroupSet;

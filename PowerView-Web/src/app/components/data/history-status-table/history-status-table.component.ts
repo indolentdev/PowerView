@@ -4,11 +4,16 @@ import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { HistoryStatus } from 'src/app/model/historyStatus';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
 @Component({
     selector: 'app-history-status-table',
     templateUrl: './history-status-table.component.html',
     styleUrls: ['./history-status-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule]
 })
 export class HistoryStatusTableComponent {
   displayedColumns = ['label', 'latestTimestamp'];

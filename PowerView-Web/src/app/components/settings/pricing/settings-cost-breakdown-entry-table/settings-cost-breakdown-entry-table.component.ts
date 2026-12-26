@@ -5,11 +5,17 @@ import { NGXLogger } from 'ngx-logger';
 import { CostBreakdown } from '../../../../model/costBreakdown';
 import { CostBreakdownEntry } from '../../../../model/costBreakdownEntry';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
     selector: 'app-settings-cost-breakdown-entry-table',
     templateUrl: './settings-cost-breakdown-entry-table.component.html',
     styleUrls: ['./settings-cost-breakdown-entry-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsCostBreakdownEntryTableComponent {
   displayedColumns = ['fromDate', 'toDate', 'name', 'startTime', 'endTime', 'amount', 'actions'];

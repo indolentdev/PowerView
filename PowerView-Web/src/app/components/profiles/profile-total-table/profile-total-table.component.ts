@@ -5,11 +5,16 @@ import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
 import { ProfileTotalValue } from '../../../model/profileTotalValue';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { DecimalPipe } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+
 @Component({
     selector: 'app-profile-total-table',
     templateUrl: './profile-total-table.component.html',
     styleUrls: ['./profile-total-table.component.css'],
-    standalone: false
+    imports: [TranslatePipe, DecimalPipe, MatTableModule, MatSortModule]
 })
 export class ProfileTotalTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'value', 'unit'];

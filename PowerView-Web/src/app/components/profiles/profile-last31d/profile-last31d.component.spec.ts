@@ -4,7 +4,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { TranslateLoader, TranslateModule } from "@ngx-translate/core";
-import { HttpLoaderFactory } from "../../../app.module";
+import { HttpLoaderFactory } from "../../../app.config";
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,7 +24,6 @@ import { ProfileService } from '../../../services/profile.service';
 import { mock, instance, when, verify } from 'ts-mockito';
 
 import { ProfileGraphComponent } from '../profile-graph/profile-graph.component';
-import { HighchartsChartModule } from 'highcharts-angular';
 import { ProfileTotalTableComponent } from '../profile-total-table/profile-total-table.component';
 import { ProfileComponent } from '../profile/profile.component';
 
@@ -40,13 +39,7 @@ describe('ProfileLast31dComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        ProfileLast31dComponent,
-        ProfileTotalTableComponent,
-        ProfileGraphComponent,
-        ProfileComponent
-    ],
-    imports: [TranslateModule.forRoot({
+    imports: [ProfileLast31dComponent, ProfileTotalTableComponent, ProfileGraphComponent, ProfileComponent, TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
                 useFactory: HttpLoaderFactory,
@@ -62,8 +55,7 @@ describe('ProfileLast31dComponent', () => {
         MatTooltipModule,
         MatSortModule,
         MatDatepickerModule,
-        MatMomentDateModule,
-        HighchartsChartModule],
+        MatMomentDateModule],
     providers: [
         { provide: NGXLogger, useValue: instance(log) },
         { provide: ProfileService, useValue: instance(profileService) },

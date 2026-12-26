@@ -6,11 +6,18 @@ import { TranslateService } from '@ngx-translate/core';
 import { SettingsService, SaveMqttParamsError, TestMqttParamsError } from '../../../services/settings.service';
 import { MqttParams } from '../../../model/mqttParams';
 
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+
 @Component({
     selector: 'app-settings-mqtt',
     templateUrl: './settings-mqtt.component.html',
     styleUrls: ['./settings-mqtt.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatCheckboxModule]
 })
 export class SettingsMqttComponent implements OnInit {
   private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;

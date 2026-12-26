@@ -8,6 +8,13 @@ import { LabelsService } from 'src/app/services/labels.service';
 import { Moment } from 'moment'
 import moment from 'moment';
 
+import { DataCrudeBydateTableComponent } from '../data-crude-bydate-table/data-crude-bydate-table.component';
+import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 const labelParam = "label";
 const dateParam = "date";
 
@@ -15,7 +22,7 @@ const dateParam = "date";
     selector: 'app-data-crude-bydate',
     templateUrl: './data-crude-bydate.component.html',
     styleUrls: ['./data-crude-bydate.component.css'],
-    standalone: false
+    imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatDatepickerModule, DataCrudeBydateTableComponent]
 })
 export class DataCrudeByDateComponent implements OnInit {
   minDate = moment("2010-01-01T00:00:00Z");
