@@ -81,11 +81,9 @@ export class ExportCostBreakdownComponent {
   }
 
   private getTitles(): void {
-    if (this.titles == null) {
-      this.exportService.getCostBreakdownTitles().subscribe(x => {
-        this.titles = x;
-      });
-    }
+    this.exportService.getCostBreakdownTitles().subscribe(x => {
+      this.titles = x;
+    });
   }
 
   private setDecimalSeparator(value: string): void {

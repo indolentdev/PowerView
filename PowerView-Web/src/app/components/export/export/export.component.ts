@@ -81,12 +81,9 @@ export class ExportComponent implements OnInit {
   }
 
   private getLabels(): void {
-    if (this.labels == null)
-    {
-      this.exportService.getLabels().subscribe(x => { 
-        this.labels = x;
-      });
-    }
+    this.exportService.getLabels().subscribe(x => {
+      this.labels = x;
+    });
   }
 
   private setDecimalSeparator(value: string): void {
