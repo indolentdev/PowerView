@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
 import { TranslateService } from '@ngx-translate/core';
@@ -34,12 +34,12 @@ export class SettingsProfileGraphsComponent implements OnInit {
   profileGraphSerieSet?: ProfileGraphSerieSet;
   profileGraphGroups?: ProfileGraph[][];
 
-  formGroup = new UntypedFormGroup({
-    period: new UntypedFormControl('', [Validators.required]),
-    page: new UntypedFormControl('', [Validators.maxLength(25)]),
-    title: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)]),
-    interval: new UntypedFormControl({value:'', disabled:true}, [Validators.required]),
-    series: new UntypedFormControl({value:'', disabled:true}, [Validators.required])
+  formGroup = new FormGroup({
+    period: new FormControl('', [Validators.required]),
+    page: new FormControl('', [Validators.maxLength(25)]),
+    title: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)]),
+    interval: new FormControl({value:'', disabled:true}, [Validators.required]),
+    series: new FormControl<any>({value:'', disabled:true}, [Validators.required])
   });
   @ViewChild('form', { static: true }) form;
 
@@ -61,15 +61,15 @@ export class SettingsProfileGraphsComponent implements OnInit {
   }
 
   private onChanges(): void {
-    this.formGroup.get('period').valueChanges
+    this.formGroup.controls.period.valueChanges
     .subscribe(selectedPeriod => {
-      this.onChangesPeriodAffectsIntervals(selectedPeriod);
-      this.onChangesPeriodAffectsSeries(selectedPeriod);
+      this.onChangesPeriodAffectsIntervals(selectedPeriod!);
+      this.onChangesPeriodAffectsSeries(selectedPeriod!);
     });
   }
 
   private onChangesPeriodAffectsIntervals(selectedPeriod: string): void {
-    var intervalControl = this.formGroup.get('interval');
+    var intervalControl = this.formGroup.controls.interval;
     intervalControl.enable();
     intervalControl.reset();
 
@@ -88,7 +88,7 @@ export class SettingsProfileGraphsComponent implements OnInit {
   }
 
   private onChangesPeriodAffectsSeries(selectedPeriod: string): void {
-    let seriesControl = this.formGroup.get('series');
+    let seriesControl = this.formGroup.controls.series;
     seriesControl.enable();
     seriesControl.reset();
 
@@ -176,7 +176,7 @@ export class SettingsProfileGraphsComponent implements OnInit {
 
     this.dismissSnackBar();
 
-    let profileGraph: ProfileGraph = this.formGroup.value;
+    let profileGraph: ProfileGraph = this.formGroup.value as ProfileGraph;
     this.stripUnwantedSeriesProperties(profileGraph);
     this.log.debug("Updating profile graph", profileGraph);
 
@@ -230,19 +230,19 @@ export class SettingsProfileGraphsComponent implements OnInit {
 
     this.log.debug("Editing profile graph");
 
-    let periodControl = this.formGroup.get('period');
+    let periodControl = this.formGroup.controls.period;
     periodControl.setValue(profileGraph.period);
 
-    let pageControl = this.formGroup.get('page');
+    let pageControl = this.formGroup.controls.page;
     pageControl.setValue(profileGraph.page);
 
-    let titleControl = this.formGroup.get('title');
+    let titleControl = this.formGroup.controls.title;
     titleControl.setValue(profileGraph.title);
 
-    let intervalControl = this.formGroup.get('interval');
+    let intervalControl = this.formGroup.controls.interval;
     intervalControl.setValue(profileGraph.interval);
 
-    let seriesControl = this.formGroup.get('series');
+    let seriesControl = this.formGroup.controls.series;
     let seriesSelection = this.profileGraphSeries.filter(x => profileGraph.series.some(xx => x.label === xx.label && x.obisCode === xx.obisCode));
     seriesControl.setValue(seriesSelection);
 

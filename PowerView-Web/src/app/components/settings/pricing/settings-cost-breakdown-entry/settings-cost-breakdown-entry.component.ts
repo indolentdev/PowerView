@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
+import { FormControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatDialog, MatDialogConfig, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ConfirmComponent } from '../../../confirm/confirm.component'
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
@@ -29,7 +29,14 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 export class SettingsCostBreakdownEntryComponent {
   private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  formGroup!: UntypedFormGroup;
+  formGroup!: FormGroup<{
+    fromDate: FormControl<any>,
+    toDate: FormControl<any>,
+    name: FormControl<string | null>,
+    startTime: FormControl<any>,
+    endTime: FormControl<any>,
+    amount: FormControl<any>
+  }>;
   @ViewChild('form', { static: true }) form;
 
   @Input({ required: true }) costBreakdownTitle!: string;
@@ -55,13 +62,13 @@ export class SettingsCostBreakdownEntryComponent {
   }
 
   ngOnInit() {
-    this.formGroup = new UntypedFormGroup({
-      fromDate: new UntypedFormControl('', [Validators.required]),
-      toDate: new UntypedFormControl('', [Validators.required]),
-      name: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
-      startTime: new UntypedFormControl('', this.getStartTimeValidators()),
-      endTime: new UntypedFormControl('', this.getEndTimeValidators()),
-      amount: new UntypedFormControl('', [Validators.required, Validators.min(0), Validators.max(1000)])
+    this.formGroup = new FormGroup({
+      fromDate: new FormControl<any>('', [Validators.required]),
+      toDate: new FormControl<any>('', [Validators.required]),
+      name: new FormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
+      startTime: new FormControl<any>('', this.getStartTimeValidators()),
+      endTime: new FormControl<any>('', this.getEndTimeValidators()),
+      amount: new FormControl<any>('', [Validators.required, Validators.min(0), Validators.max(1000)])
     });
   }
 
@@ -98,26 +105,26 @@ export class SettingsCostBreakdownEntryComponent {
 
     this.log.debug("Editing cost break down entry");
 
-    let fromDateControl = this.formGroup.get('fromDate');
+    let fromDateControl = this.formGroup.controls.fromDate;
     fromDateControl.setValue(moment(costBreakDownEntry.fromDate));
     this.fromDateChangeEvent();
 
-    let toDateControl = this.formGroup.get('toDate');
+    let toDateControl = this.formGroup.controls.toDate;
     toDateControl.setValue(moment(costBreakDownEntry.toDate));
     this.toDateChangeEvent();
 
-    let nameControl = this.formGroup.get('name');
+    let nameControl = this.formGroup.controls.name;
     nameControl.setValue(costBreakDownEntry.name);
 
-    let startTimeControl = this.formGroup.get('startTime');
+    let startTimeControl = this.formGroup.controls.startTime;
     startTimeControl.setValue(costBreakDownEntry.startTime);
     this.onStartTimeChange();
 
-    let endTimeControl = this.formGroup.get('endTime');
+    let endTimeControl = this.formGroup.controls.endTime;
     endTimeControl.setValue(costBreakDownEntry.endTime);
     this.onEndTimeChange();
 
-    let amountControl = this.formGroup.get('amount');
+    let amountControl = this.formGroup.controls.amount;
     amountControl.setValue(costBreakDownEntry.amount);
   }
 
@@ -191,7 +198,7 @@ export class SettingsCostBreakdownEntryComponent {
 
     this.dismissSnackBar();
 
-    let costBreakdownEntry: CostBreakdownEntry = this.formGroup.value;
+    let costBreakdownEntry: CostBreakdownEntry = this.formGroup.value as CostBreakdownEntry;
     this.log.debug("Updating cost breakdown entry (before emit)", costBreakdownEntry);
 
     this.updateAction.emit(costBreakdownEntry);

@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
+import { UntypedFormControl, FormControl, FormGroup, AbstractControl, ValidationErrors, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
@@ -20,7 +20,7 @@ import { MatButtonModule } from '@angular/material/button';
 /** Error when the parent is invalid */
 class CrossFieldErrorMatcher implements ErrorStateMatcher {
   isErrorState(control: UntypedFormControl | null, form: FormGroupDirective | NgForm | null): boolean {
-    return control.dirty && form.invalid;
+    return !!(control?.dirty && form?.invalid);
   }
 }
 
@@ -46,12 +46,12 @@ export class SettingsRelayControlsComponent implements OnInit {
   private helpUnit = "-";
   helpText?: string;
 
-  formGroup = new UntypedFormGroup({
-    relayName: new UntypedFormControl('', [Validators.required]),
-    serieName: new UntypedFormControl('', [Validators.required]),
-    durationMinutes: new UntypedFormControl('', [Validators.required]),
-    disconnectToConnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)]),
-    connectToDisconnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)])
+  formGroup = new FormGroup({
+    relayName: new FormControl<any>('', [Validators.required]),
+    serieName: new FormControl<any>('', [Validators.required]),
+    durationMinutes: new FormControl<any>('', [Validators.required]),
+    disconnectToConnectValue: new FormControl<any>('', [Validators.required, Validators.min(1), Validators.max(65535)]),
+    connectToDisconnectValue: new FormControl<any>('', [Validators.required, Validators.min(1), Validators.max(65535)])
   },
     this.connectToDisconnectValueLessThan
   );
@@ -73,7 +73,7 @@ export class SettingsRelayControlsComponent implements OnInit {
     this.getDisconnectRules();
   }
 
-  connectToDisconnectValueLessThan(form: UntypedFormGroup) {
+  connectToDisconnectValueLessThan(form: AbstractControl): ValidationErrors | null {
     var disconnectToConnect = form.get('disconnectToConnectValue');
     var connectToDisconnect = form.get('connectToDisconnectValue');
 

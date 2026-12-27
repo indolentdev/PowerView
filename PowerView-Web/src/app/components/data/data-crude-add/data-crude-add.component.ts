@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { UntypedFormControl, AbstractControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
+import { FormControl, AbstractControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { TranslateService } from '@ngx-translate/core';
 import { NGXLogger } from 'ngx-logger';
@@ -46,11 +46,11 @@ export class DataCrudeAddComponent implements OnInit {
   selectedRegister?: string;
   selectedMissingDate?: MissingDate;
 
-  formGroup = new UntypedFormGroup({
-    label: new UntypedFormControl('', [Validators.required]),
-    register: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
-    date: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
-    value: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
+  formGroup = new FormGroup({
+    label: new FormControl<any>('', [Validators.required]),
+    register: new FormControl<any>({ value: '', disabled: true }, [Validators.required]),
+    date: new FormControl<any>({ value: '', disabled: true }, [Validators.required]),
+    value: new FormControl<any>({ value: '', disabled: true }, [Validators.required]),
   });
   @ViewChild('form', { static: true }) form;
   @ViewChild('formDirective') private formDirective!: NgForm;
@@ -72,15 +72,15 @@ export class DataCrudeAddComponent implements OnInit {
   }
 
   private onChanges(): void {
-    this.formGroup.get('label').valueChanges.subscribe(selectedLabel => {
+    this.formGroup.controls.label.valueChanges.subscribe(selectedLabel => {
       this.labelOnChange(selectedLabel);
     });
 
-    this.formGroup.get('register').valueChanges.subscribe(selectedRegister => {
+    this.formGroup.controls.register.valueChanges.subscribe(selectedRegister => {
       this.registerOnChange(selectedRegister);
     });
 
-    this.formGroup.get('date').valueChanges.subscribe(selectedMissingDate => {
+    this.formGroup.controls.date.valueChanges.subscribe(selectedMissingDate => {
       this.missingDayOnChange(selectedMissingDate);
     });
   }
