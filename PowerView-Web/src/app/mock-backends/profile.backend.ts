@@ -6,7 +6,7 @@ import { profileMonth } from './profile-month.json';
 import { profileYear } from './profile-year.json';
 import { profileDecade } from './profile-decade.json';
 
-export function profileBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function profileBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.indexOf('/profile/day') > -1 && method === "GET") {
         return new Observable(resp => {

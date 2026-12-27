@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 
 import { events } from './events.json.js';
 
-export function eventsBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function eventsBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('events') && method === "GET") {
         return new Observable(resp => {

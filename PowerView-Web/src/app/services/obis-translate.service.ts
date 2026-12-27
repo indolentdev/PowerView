@@ -13,7 +13,7 @@ export class ObisTranslateService {
   // Aids in defining a property which is application transalted register name
   // so that it is easy to use for angular material tables e.g. using sorting.
   public AddRegisterProperty(items: any[], obisCodeName: string = "obisCode", registerName: string = "register"): any[] {
-    let rows = [];
+    let rows: any[] = [];
     for (let item of items) {
       let row: any = item;
       rows.push(row);
@@ -37,7 +37,7 @@ export class ObisTranslateService {
   // Aids in defining a property which is combined of the user label and application transalted register name
   // so that it is easy to use for angular material tables e.g. using sorting.
   public AddSerieProperty(items: any[], labelName: string = "label", obisCodeName: string = "obisCode", serieName: string = "serie"):any[] {
-    let rows = [];
+    let rows: any[] = [];
     for (let item of items) {
       let row:any = item;
       rows.push(row);

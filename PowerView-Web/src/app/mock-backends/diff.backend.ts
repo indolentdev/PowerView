@@ -3,7 +3,7 @@ import { Observable } from 'rxjs';
 
 import { diff } from './diff.json.js';
 
-export function diffBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function diffBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('diff') && method === "GET") {
         return new Observable(resp => {

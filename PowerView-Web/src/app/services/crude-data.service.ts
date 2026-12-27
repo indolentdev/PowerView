@@ -80,8 +80,8 @@ export class CrudeDataService {
     }
   }
 
-  public getCrudeValuesOnDate(label: string, timestamp: string, obisCode: string): Observable<CrudeValue> {
-    return this.dataService.get<CrudeValue>(`${constLocal.dataCrudeBy}/${encodeURIComponent(label)}/${encodeURIComponent(timestamp)}/${encodeURIComponent(obisCode)}`, null, null);
+  public getCrudeValuesOnDate(label: string, timestamp: string, obisCode: string): Observable<CrudeValue | null> {
+    return this.dataService.get<CrudeValue | null>(`${constLocal.dataCrudeBy}/${encodeURIComponent(label)}/${encodeURIComponent(timestamp)}/${encodeURIComponent(obisCode)}`, undefined, null);
   }
 
   public getDaysMissingCrudeValues(label: string, obisCode: string): Observable<MissingDate[]> {

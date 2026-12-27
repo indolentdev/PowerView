@@ -1,4 +1,4 @@
 export class CostBreakdownEntryPeriod {
-    fromDate: string;
-    toDate: string;
+    fromDate!: string;
+    toDate!: string;
 }

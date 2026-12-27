@@ -2,7 +2,7 @@ import { CostBreakdownEntry } from './costBreakdownEntry';
 import { CostBreakdownEntryPeriod } from './costBreakdownEntryPeriod';
 
 export class CostBreakdownPeriod {
-    period: CostBreakdownEntryPeriod;
+    period!: CostBreakdownEntryPeriod;
     entries: CostBreakdownEntry[];
 
     constructor() {

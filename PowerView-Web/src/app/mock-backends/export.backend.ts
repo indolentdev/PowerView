@@ -8,7 +8,7 @@ import { exportGaugesHourly } from './exportGaugesHourly.json.js';
 import { exportCostBreakdownQuarterly } from './exportCostBreakdownQuarterly.json.js';
 import { exportCostBreakdownHourly } from './exportCostBreakdownHourly.json.js';
 
-export function exportBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function exportBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('export/labels') && method === "GET") {
         return new Observable(resp => {

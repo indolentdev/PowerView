@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { gaugesLatest } from './gauges-latest.json.js';
 import { gaugesCustom } from './gauges-custom.json.js';
 
-export function gaugesBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function gaugesBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('gauges/latest') && method === "GET") {
         return new Observable(resp => {

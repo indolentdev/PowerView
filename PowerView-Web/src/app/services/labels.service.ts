@@ -19,6 +19,6 @@ export class LabelsService {
   }
 
   public getLabels(): Observable<string[]> {
-    return this.dataService.get<string[]>(constLocal.labels, null, []);
+    return this.dataService.get<string[]>(constLocal.labels, undefined, []);
   }
 }

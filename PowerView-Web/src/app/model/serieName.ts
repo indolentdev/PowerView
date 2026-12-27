@@ -1,4 +1,4 @@
 export class SerieName {
-    label: string;
-    obisCode: string;
+    label!: string;
+    obisCode!: string;
 }

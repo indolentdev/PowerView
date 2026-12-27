@@ -1,7 +1,7 @@
 import { HttpRequest, HttpResponse, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-export function obisBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function obisBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('obis/codes') && method === "GET") {
         return new Observable(resp => {

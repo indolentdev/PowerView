@@ -1,5 +1,5 @@
 export class SerieColor {
-    label: string;
-    obisCode: string;
-    color: string;
+    label!: string;
+    obisCode!: string;
+    color!: string;
 }

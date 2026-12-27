@@ -1,7 +1,7 @@
 import { ExportCostBreakdownNameValue } from "./exportCostBreakdownNameValue";
 
 export class ExportCostBreakdownName {
-    name: string;
+    name!: string;
     values: ExportCostBreakdownNameValue[];
 
     constructor() {

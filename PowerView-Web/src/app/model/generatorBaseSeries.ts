@@ -1,5 +1,5 @@
 export class GeneratorBaseSeries {
-    obisCode: string;
-    baseLabel: string;
-    baseObisCode: string;
+    obisCode!: string;
+    baseLabel!: string;
+    baseObisCode!: string;
 }

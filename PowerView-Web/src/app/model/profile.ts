@@ -1,7 +1,7 @@
 import { ProfileSerie } from "./profileSerie";
 
 export class Profile {
-    title: string;
+    title!: string;
     categories: string[];
     series: ProfileSerie[];
 

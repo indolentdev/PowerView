@@ -1,7 +1,7 @@
 import { HistoryLabelTimestamp } from './historyLabelTimestamp';
 
 export class HistoryStatus {
-    interval: string;
+    interval!: string;
     labelTimestamps: HistoryLabelTimestamp[];
 
     constructor() {

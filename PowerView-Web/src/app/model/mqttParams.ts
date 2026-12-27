@@ -1,6 +1,6 @@
 export class MqttParams {
-    server: string;
-    port: string;
-    publishEnabled: boolean;
-    clientId: string;
+    server!: string;
+    port!: string;
+    publishEnabled!: boolean;
+    clientId!: string;
 }

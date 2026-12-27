@@ -1,5 +1,5 @@
 
 export class DisconnectControlName {
-    label: string;
-    obisCode: string;
+    label!: string;
+    obisCode!: string;
 }

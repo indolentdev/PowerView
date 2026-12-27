@@ -1,6 +1,6 @@
 
 export class ExportCostBreakdownNameValue {
-    from: string;
-    to: string;
-    value: number;
+    from!: string;
+    to!: string;
+    value!: number;
 }

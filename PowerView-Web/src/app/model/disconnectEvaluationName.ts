@@ -1,6 +1,6 @@
 
 export class DisconnectEvaluationName {
-    label: string;
-    obisCode: string;
-    unit: string
+    label!: string;
+    obisCode!: string;
+    unit!: string
 }

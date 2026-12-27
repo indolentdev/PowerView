@@ -1,7 +1,7 @@
 import { GaugeValueGroup } from "./gaugeValueGroup";
 
 export class GaugeValueGroupSet {
-    timestamp: string;
+    timestamp!: string;
     groups: GaugeValueGroup[];
 
     constructor() {

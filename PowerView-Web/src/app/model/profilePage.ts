@@ -2,8 +2,8 @@ import { Profile } from "./profile";
 import { ProfileTotalValue } from "./profileTotalValue";
 
 export class ProfilePage {
-    page: string;
-    startTime: string;
+    page!: string;
+    startTime!: string;
     graphs: Profile[];
     periodTotals: ProfileTotalValue[];
 

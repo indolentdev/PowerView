@@ -1,7 +1,7 @@
 import { GaugeValue } from './gaugeValue';
 
 export class GaugeValueGroup {
-    name: string;
+    name!: string;
     registers: GaugeValue[];
 
     constructor() {

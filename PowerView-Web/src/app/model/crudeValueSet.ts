@@ -1,8 +1,8 @@
 import { CrudeValue } from './crudeValue';
 
 export class CrudeValueSet {
-    label: string;
-    totalCount: number;
+    label!: string;
+    totalCount!: number;
     values: CrudeValue[];
 
     constructor() {

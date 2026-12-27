@@ -33,7 +33,7 @@ export class ExportService {
   }
 
   public getLabels(): Observable<string[]> {
-    return this.dataService.get<string[]>(constLocal.labels, null, []);
+    return this.dataService.get<string[]>(constLocal.labels, undefined, []);
   }
 
   public getDiffsExportQuarterly(exportSpec: ExportSpec): Observable<ExportSeriesDiffSet> {
@@ -85,7 +85,7 @@ export class ExportService {
   }
 
   public getCostBreakdownTitles(): Observable<string[]> {
-    return this.dataService.get<string[]>(constLocal.costBreakdownTitles, null, []);
+    return this.dataService.get<string[]>(constLocal.costBreakdownTitles, undefined, []);
   }
 
   public getCostBreakdownExportQuarterly(exportSpec: ExportTitleSpec): Observable<ExportCostBreakdown> {

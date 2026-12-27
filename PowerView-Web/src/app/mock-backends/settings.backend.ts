@@ -16,7 +16,7 @@ import { settingsProfileGraphsSeries } from './settings-profile-graphs-series.js
 import { settingsSerieColors } from './settings-serie-colors.json';
 import { settingsSmtp } from './settings-smtp.json';
 
-export function settingsBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function settingsBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.indexOf('settings/costbreakdowns') > -1 && url.indexOf('entries') > -1 && method === "POST") {
 //        return throwError(new HttpErrorResponse({status:400}));

@@ -1,4 +1,4 @@
 export class EmailRecipient {
-    name: string;
-    emailAddress: string;
+    name!: string;
+    emailAddress!: string;
 }

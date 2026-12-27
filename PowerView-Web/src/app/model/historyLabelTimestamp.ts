@@ -1,5 +1,5 @@
 
 export class HistoryLabelTimestamp {
-    label: string;
-    latestTimestamp: string;
+    label!: string;
+    latestTimestamp!: string;
 }

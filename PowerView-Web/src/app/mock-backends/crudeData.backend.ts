@@ -5,7 +5,7 @@ import { crudeData } from './crudeData.json.js'
 import { crudeDataOnDate } from './crudeDataOnDate.json.js'
 import { crudeDataMissingDays } from './crudeDataMissingDays.json.js'
 
-export function crudeDataBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> {
+export function crudeDataBackend(url: string, method: string, request: HttpRequest<any>): Observable<HttpEvent<any>> | undefined {
 
     if (url.endsWith('crude/missing-days') && method === "GET") {
         return new Observable(resp => {
