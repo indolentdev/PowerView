@@ -25,16 +25,22 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsProfileGraphsTableComponent]
 })
 export class SettingsProfileGraphsComponent implements OnInit {
-  private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  profileGraphPeriods: string[];
-  profileGraphIntervals: any[];
-  profileGraphSeries: any[];
+  profileGraphPeriods: string[] = [];
+  profileGraphIntervals: any[] = [];
+  profileGraphSeries: any[] = [];
 
-  profileGraphSerieSet: ProfileGraphSerieSet;
-  profileGraphGroups: ProfileGraph[][];
+  profileGraphSerieSet?: ProfileGraphSerieSet;
+  profileGraphGroups?: ProfileGraph[][];
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    period: new UntypedFormControl('', [Validators.required]),
+    page: new UntypedFormControl('', [Validators.maxLength(25)]),
+    title: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)]),
+    interval: new UntypedFormControl({value:'', disabled:true}, [Validators.required]),
+    series: new UntypedFormControl({value:'', disabled:true}, [Validators.required])
+  });
   @ViewChild('form', { static: true }) form;
 
   createMode: boolean = true;
@@ -48,14 +54,6 @@ export class SettingsProfileGraphsComponent implements OnInit {
     this.profileGraphIntervals = [];
     this.profileGraphSeries = [];
   
-    this.formGroup = new UntypedFormGroup({
-      period: new UntypedFormControl('', [Validators.required]),
-      page: new UntypedFormControl('', [Validators.maxLength(25)]),
-      title: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)]),
-      interval: new UntypedFormControl({value:'', disabled:true}, [Validators.required]),
-      series: new UntypedFormControl({value:'', disabled:true}, [Validators.required])
-    });
-
     this.getProfileGraphsSeries();
     this.getProfileGraphs();
 
@@ -93,6 +91,8 @@ export class SettingsProfileGraphsComponent implements OnInit {
     let seriesControl = this.formGroup.get('series');
     seriesControl.enable();
     seriesControl.reset();
+
+    if (this.profileGraphSerieSet === undefined) return;
 
     let profileGraphSeriesForPeriod = this.profileGraphSerieSet.items.filter(x => x.period === selectedPeriod);
     this.profileGraphSeries = this.obisService.AddSerieProperty(profileGraphSeriesForPeriod);

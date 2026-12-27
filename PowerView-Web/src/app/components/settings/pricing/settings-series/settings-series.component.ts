@@ -29,14 +29,18 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsSeriesTableComponent]
 })
 export class SettingsSeriesComponent {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    costBreakdown: new UntypedFormControl('', [Validators.required]),
+    series: new UntypedFormControl('', [Validators.required]),
+    label: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)])
+  });
   @ViewChild('form', { static: true }) form;
 
-  generatorSeries: GeneratorSeries[];
-  costBreakdowns: CostBreakdownWithPeriod[];
-  baseSeries: SerieName[];
+  generatorSeries?: GeneratorSeries[];
+  costBreakdowns: CostBreakdownWithPeriod[] = [];
+  baseSeries: SerieName[] = [];
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private obisTranslateService: ObisTranslateService, private translateService: TranslateService) {
   }
@@ -44,12 +48,6 @@ export class SettingsSeriesComponent {
   ngOnInit() {
     this.generatorSeries = [];
     this.baseSeries = [];
-
-    this.formGroup = new UntypedFormGroup({
-      costBreakdown: new UntypedFormControl('', [Validators.required]),
-      series: new UntypedFormControl('', [Validators.required]),
-      label: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)])
-    });
 
     this.refresh();
   }

@@ -19,11 +19,11 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsRecipientsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['name', 'emailAddress', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('emailRecipientSet') emailRecipientSet: EmailRecipientSet;
+  @Input({ required: true }) emailRecipientSet!: EmailRecipientSet;
 
   @Output('deleteEmailRecipient') deleteAction: EventEmitter<EmailRecipient> = new EventEmitter();
   @Output('testEmailRecipient') testAction: EventEmitter<EmailRecipient> = new EventEmitter();
@@ -32,9 +32,6 @@ export class SettingsRecipientsTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'name', start: 'asc'}) );
     this.sort.disableClear = true;
 

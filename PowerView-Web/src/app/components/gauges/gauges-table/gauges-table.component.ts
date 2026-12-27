@@ -19,19 +19,16 @@ import { MatSortModule } from '@angular/material/sort';
 })
 export class GaugesTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'timestamp', 'gaugeValue', 'unit', 'deviceId'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('gaugeValueGroup') gaugeValueGroup: GaugeValueGroup;
+  @Input({ required: true }) gaugeValueGroup!: GaugeValueGroup;
 
   constructor(private log: NGXLogger, private obisService: ObisTranslateService) {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'serie', start: 'asc'}) );
     this.sort.disableClear = true;
 

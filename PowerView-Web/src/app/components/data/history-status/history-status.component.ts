@@ -22,7 +22,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class HistoryStatusComponent {
 
-  historyStatusSet: HistoryStatusSet;
+  historyStatusSet?: HistoryStatusSet;
 
   constructor(private log: NGXLogger, private historyDataService: HistoryDataService) {
   }

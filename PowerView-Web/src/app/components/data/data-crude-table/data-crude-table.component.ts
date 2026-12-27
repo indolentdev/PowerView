@@ -22,8 +22,8 @@ export class DataCrudeTableComponent implements OnInit, OnChanges {
   displayedColumns = ['timestamp', 'register', 'value', 'scale', 'unit', 'deviceId', 'tags'];
   dataSource: MatTableDataSource<any>;
 
-  @Input('crudeValues') crudeValues: CrudeValue[];
-  @Input('allowDelete') allowDelete: boolean;
+  @Input({ required: true }) crudeValues!: CrudeValue[];
+  @Input('allowDelete') allowDelete = false;
 
   @Output('deleteCrudeValue') deleteAction: EventEmitter<CrudeValue> = new EventEmitter();
 

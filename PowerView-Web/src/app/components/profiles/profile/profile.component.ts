@@ -32,26 +32,26 @@ const startTimeParam = "startTime";
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, MatDatepickerModule, MatTooltipModule, ProfileGraphComponent, ProfileTotalTableComponent]
 })
 export class ProfileComponent implements OnInit, OnDestroy {
-  page: string;
+  page?: string;
   dpMinStartTime = moment("2010-01-01T00:00:00");
   fcStartTime = new UntypedFormControl(null);
 
-  autoRefresh: Subscription;
+  autoRefresh?: Subscription;
 
-  profileSet: ProfilePage;
+  profileSet?: ProfilePage;
   profileTotalValues: ProfileTotalValue[] = [];
 
-  @ViewChild(MatDatepicker) dp: MatDatepicker<Moment>;
+  @ViewChild(MatDatepicker) dp!: MatDatepicker<Moment>;
 
-  @Input('profilePeriod') profilePeriod: string;
-  @Input('profileHeading') profileHeading: string;
-  @Input('timeFormat') timeFormat: string;
-  @Input('defaultStartTime') defaultStartTime: Moment;
+  @Input({ required: true }) profilePeriod!: string;
+  @Input({ required: true }) profileHeading!: string;
+  @Input({ required: true }) timeFormat!: string;
+  @Input({ required: true }) defaultStartTime!: Moment;
 
-  @Input('dpShow') dpShow: boolean;
-  @Input('dpChooseResource') dpChooseResource: string;
-  @Input('dpStartView') dpStartView: string;
-  @Input('dpMaxStartTime') dpMaxStartTime: Moment;
+  @Input({ required: true }) dpShow!: boolean;
+  @Input('dpChooseResource') dpChooseResource?: string;
+  @Input('dpStartView') dpStartView?: string;
+  @Input('dpMaxStartTime') dpMaxStartTime?: Moment;
   @Input('dpFilter') dpFilter: any;
 
   constructor(private log: NGXLogger, private router: Router, private route: ActivatedRoute, private profileService: ProfileService) { 
@@ -68,7 +68,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
         return;
       }
 
-      this.page = queryParams.get(pageParam);
+      this.page = queryParams.get(pageParam) ?? undefined;
 
       const startTimeString = queryParams.get(startTimeParam);
       var startTime = moment(startTimeString);
@@ -77,7 +77,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
       }
 
       if (this.fcStartTime.value != null) {
-        this.getProfile(this.profilePeriod, this.page, this.fcStartTime.value);
+        this.getProfile(this.profilePeriod, this.page ?? "", this.fcStartTime.value);
       }
     });
   }
@@ -110,24 +110,30 @@ export class ProfileComponent implements OnInit, OnDestroy {
   }
 
   navigatePrevious() {
-    this.navigateMerge({ startTime: this.getAdjacentStartTime(false).toISOString() });
+    const startTime = this.getAdjacentStartTime(false);
+    if (startTime === null) return;
+    this.navigateMerge({ startTime: startTime.toISOString() });
   }
 
   previousDisabled(): boolean {
-    if (this.getAdjacentStartTime(false) < this.dpMinStartTime) return true;
+    const startTime = this.getAdjacentStartTime(false);
+    if (startTime !== null && startTime < this.dpMinStartTime) return true;
     return false;
   }
 
   navigateNext() {
-    this.navigateMerge({ startTime: this.getAdjacentStartTime(true).toISOString() });
+    const startTime = this.getAdjacentStartTime(true);
+    if (startTime === null) return;
+    this.navigateMerge({ startTime: startTime.toISOString() });
   }
 
   nextDisabled(): boolean {
-    if (this.getAdjacentStartTime(true) > this.dpMaxStartTime) return true;
+    const startTime = this.getAdjacentStartTime(true);
+    if (startTime !== null && this.dpMaxStartTime !== undefined && startTime > this.dpMaxStartTime) return true;
     return false;
   }
 
-  private getAdjacentStartTime(next: boolean) : Moment {
+  private getAdjacentStartTime(next: boolean) : Moment | null {
     let stTime = this.fcStartTime.value;
     if (stTime === null) return null;
     let [val, comp] = this.getPeriodParameters();
@@ -164,7 +170,7 @@ export class ProfileComponent implements OnInit, OnDestroy {
 
       if (this.autoRefresh) {
         this.autoRefresh.unsubscribe();
-        this.autoRefresh = null;
+        this.autoRefresh = undefined;
       }
 
       let now = moment();

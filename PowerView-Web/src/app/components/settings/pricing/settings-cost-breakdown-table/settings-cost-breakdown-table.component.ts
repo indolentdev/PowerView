@@ -19,11 +19,11 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsCostBreakdownTableComponent {
   displayedColumns = ['title', 'currency', 'vat', 'entries', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('costBreakdowns') costBreakdowns: CostBreakdown[];
+  @Input({ required: true }) costBreakdowns!: CostBreakdown[];
 
   @Output('selectCostBreakdown') selectAction: EventEmitter<CostBreakdown> = new EventEmitter();
   @Output('deleteCostBreakdown') deleteAction: EventEmitter<CostBreakdown> = new EventEmitter();
@@ -32,9 +32,6 @@ export class SettingsCostBreakdownTableComponent {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({ id: 'title', start: 'asc' }));
     this.sort.disableClear = true;
 

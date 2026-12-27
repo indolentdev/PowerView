@@ -19,19 +19,16 @@ import { MatSortModule } from '@angular/material/sort';
 })
 export class DiffTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'from', 'to', 'value', 'unit'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('diffValueSet') diffValueSet: DiffValueSet;
+  @Input({ required: true }) diffValueSet!: DiffValueSet;
 
   constructor(private log: NGXLogger, private obisService: ObisTranslateService) {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'serie', start: 'asc'}) );
     this.sort.disableClear = true;
 

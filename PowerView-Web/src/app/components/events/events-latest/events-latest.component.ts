@@ -14,7 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class EventsLatestComponent implements OnInit {
 
-  eventSet: EventSet;
+  eventSet?: EventSet;
 
   constructor(private log: NGXLogger, private eventService: EventsService) {
   }

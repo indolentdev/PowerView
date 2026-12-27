@@ -19,9 +19,9 @@ export class HistoryStatusTableComponent {
   displayedColumns = ['label', 'latestTimestamp'];
   dataSource: MatTableDataSource<any>;
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('historyStatus') historyStatus: HistoryStatus;
+  @Input({ required: true }) historyStatus!: HistoryStatus;
 
   constructor(private log: NGXLogger) {
     let empty = [];

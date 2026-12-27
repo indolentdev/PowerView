@@ -56,7 +56,7 @@ export class ExportCostBreakdownQuarterlyComponent {
     }
   
     private getRows(exportCb: ExportCostBreakdown): any[] {
-      let data = [];
+      let data: any[] = [];
   
       for (let ix = 0; ix < exportCb.periods.length; ix++) {
         let row = {};

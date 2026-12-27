@@ -23,12 +23,12 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe, DataCrudeTableComponent]
 })
 export class DataCrudeBydateTableComponent implements OnInit, OnChanges {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  @Input('label') label: string;
-  @Input('from') from: Moment;
+  @Input({ required: true }) label!: string;
+  @Input({ required: true }) from!: Moment;
 
-  crudeValueSet: CrudeValueSet;
+  crudeValueSet?: CrudeValueSet;
 
   constructor(private log: NGXLogger, public dialog: MatDialog, private snackBar: MatSnackBar, private crudeDataService: CrudeDataService, private translateService: TranslateService) {
   }

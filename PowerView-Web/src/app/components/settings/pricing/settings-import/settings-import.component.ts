@@ -17,10 +17,10 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe, SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent]
 })
 export class SettingsImportComponent {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  imports: Import[];
-  entryClear: string; // changing this will cause the entry-component to clear itself
+  imports?: Import[];
+  entryClear?: string; // changing this will cause the entry-component to clear itself
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private translateService: TranslateService) {
   }

@@ -12,14 +12,11 @@ import { MatTableModule } from '@angular/material/table';
 })
 export class HelpSeriesDescriptionsTableComponent implements OnInit {
   displayedColumns = ['name', 'measureKind', 'description', 'typicalUnits', 'hint'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
   constructor() { }
 
   ngOnInit(): void {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.refresh();
   }
 

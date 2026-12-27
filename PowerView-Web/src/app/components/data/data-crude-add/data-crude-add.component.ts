@@ -30,36 +30,34 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, DataCrudeTableComponent]
 })
 export class DataCrudeAddComponent implements OnInit {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  labels: string[];
-  registers: any[];
-  missingDays: MissingDate[];
+  labels: string[] = [];
+  registers: any[] = [];
+  missingDays: MissingDate[] = [];
   previousCrudeValue: any;
   nextCrudeValue: any;
-  crudeValues: CrudeValue[];
+  crudeValues?: CrudeValue[];
 
-  minValue: number;
-  maxValue: number;
+  minValue?: number;
+  maxValue?: number;
 
-  selectedLabel: string;
-  selectedRegister: string;
-  selectedMissingDate: MissingDate;
+  selectedLabel?: string;
+  selectedRegister?: string;
+  selectedMissingDate?: MissingDate;
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    label: new UntypedFormControl('', [Validators.required]),
+    register: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
+    date: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
+    value: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
+  });
   @ViewChild('form', { static: true }) form;
-  @ViewChild('formDirective') private formDirective: NgForm;
+  @ViewChild('formDirective') private formDirective!: NgForm;
 
   constructor(private log: NGXLogger, private labelsService: LabelsService, private obisService: ObisService, private crudeDataService: CrudeDataService, private obisTranslateService: ObisTranslateService, private translateService: TranslateService, private snackBar: MatSnackBar) { }
 
   ngOnInit(): void {
-    this.formGroup = new UntypedFormGroup({
-      label: new UntypedFormControl('', [Validators.required]),
-      register: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
-      date: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
-      value: new UntypedFormControl({ value: '', disabled: true }, [Validators.required]),
-    });
-
     this.getLabels();
     
     this.onChanges();
@@ -112,6 +110,7 @@ export class DataCrudeAddComponent implements OnInit {
     this.selectedRegister = selectedRegister.obisCode;
 
     if (this.selectedRegister == undefined || this.selectedRegister == null) return;
+    if (this.selectedLabel == undefined) return;
 
     this.getControl("date").reset();
     this.crudeValues = [];
@@ -139,31 +138,38 @@ export class DataCrudeAddComponent implements OnInit {
     this.selectedMissingDate = selectedMissingDate;
 
     if (this.selectedMissingDate == undefined || selectedMissingDate == null) return;
+    if (this.selectedLabel == undefined || this.selectedRegister == undefined) return;
+
+    const label = this.selectedLabel;
+    const register = this.selectedRegister;
+    const missingDate = this.selectedMissingDate;
 
     this.crudeValues = [];
 
-    this.crudeDataService.getCrudeValuesOnDate(this.selectedLabel, this.selectedMissingDate.previousTimestamp, this.selectedRegister).subscribe(prevCrudeValue => {
-      let previousCrudeValueArray= [];
+    this.crudeDataService.getCrudeValuesOnDate(label, missingDate.previousTimestamp, register).subscribe(prevCrudeValue => {
+      let previousCrudeValueArray: any[] = [];
       previousCrudeValueArray.push(prevCrudeValue);
       this.previousCrudeValue = this.obisTranslateService.AddRegisterProperty(previousCrudeValueArray)[0];
 
-      this.crudeDataService.getCrudeValuesOnDate(this.selectedLabel, this.selectedMissingDate.nextTimestamp, this.selectedRegister).subscribe(nextCrudeValue => {
-        let nextCrudeValueArray = [];
+      this.crudeDataService.getCrudeValuesOnDate(label, missingDate.nextTimestamp, register).subscribe(nextCrudeValue => {
+        let nextCrudeValueArray: any[] = [];
         nextCrudeValueArray.push(nextCrudeValue);
         this.nextCrudeValue = this.obisTranslateService.AddRegisterProperty(nextCrudeValueArray)[0];
 
-        let contextList = [];
+        let contextList: any[] = [];
         contextList.push(this.previousCrudeValue);
         contextList.push(this.nextCrudeValue);
         this.crudeValues = contextList;
 
-        this.minValue = this.previousCrudeValue.value;
-        this.maxValue = this.nextCrudeValue.value;
+        const minValue: number = this.previousCrudeValue.value;
+        const maxValue: number = this.nextCrudeValue.value;
+        this.minValue = minValue;
+        this.maxValue = maxValue;
 
         var valueControl = this.getControl("value");
 
         valueControl.clearValidators();
-        valueControl.addValidators([Validators.required, Validators.min(this.minValue), Validators.max(this.maxValue)]);
+        valueControl.addValidators([Validators.required, Validators.min(minValue), Validators.max(maxValue)]);
 
         valueControl.enable();
       });
@@ -202,9 +208,9 @@ export class DataCrudeAddComponent implements OnInit {
       this.translateService.get('forms.crudeData.add.confirmAdd').subscribe(message => {
         this.getControl("value").clearValidators();
         this.formDirective.resetForm();
-        this.selectedLabel = null;
-        this.selectedRegister = null;
-        this.selectedMissingDate = null;
+        this.selectedLabel = undefined;
+        this.selectedRegister = undefined;
+        this.selectedMissingDate = undefined;
         this.registers = [];
         this.missingDays = [];
         this.previousCrudeValue = null;

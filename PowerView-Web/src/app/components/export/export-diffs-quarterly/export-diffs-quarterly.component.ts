@@ -59,7 +59,7 @@ export class ExportDiffsQuarterlyComponent implements OnInit {
     }
   
     private getRows(exportSeriesSet: ExportSeriesDiffSet): any[] {
-      let data = [];
+      let data: any[] = [];
   
       for (let ix = 0; ix < exportSeriesSet.periods.length; ix++) {
         let row = {};

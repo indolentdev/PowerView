@@ -13,7 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe, GaugesTableComponent]
 })
 export class GaugesLatestComponent implements OnInit {
-  gaugeValueGroupSet: GaugeValueGroupSet;
+  gaugeValueGroupSet?: GaugeValueGroupSet;
 
   constructor(private log: NGXLogger, private gaugesService: GaugesService) {
   }

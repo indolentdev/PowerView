@@ -38,11 +38,16 @@ export class ExportComponent implements OnInit {
   minDateTo = moment("2010-01-02T00:00:00Z");
   maxDateTo = this.absoluteMaxDateTo.clone();;
 
-  labels: string[];
+  labels: string[] = [];
 
-  decimalSeparators: any[];
+  decimalSeparators: any[] = [];
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    labels: new UntypedFormControl('', [Validators.required]),
+    fromDate: new UntypedFormControl('', [Validators.required]),
+    toDate: new UntypedFormControl('', [Validators.required]),
+    decimalSeparator: new UntypedFormControl('', [Validators.required])
+  });
   @ViewChild('form', { static: true }) form;
 
   @Output('export') exportAction: EventEmitter<ExportSpec> = new EventEmitter();
@@ -51,13 +56,6 @@ export class ExportComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.formGroup = new UntypedFormGroup({
-      labels: new UntypedFormControl('', [Validators.required]),
-      fromDate: new UntypedFormControl('', [Validators.required]),
-      toDate: new UntypedFormControl('', [Validators.required]),
-      decimalSeparator: new UntypedFormControl('', [Validators.required])
-    });
-
     this.getLabels();
     this.decimalSeparators = [ { name: "locale", value: "locale" }, { name: "dot", value: "." }, { name: "comma", value: "," } ];
 
@@ -95,7 +93,7 @@ export class ExportComponent implements OnInit {
     this.getControl("decimalSeparator").patchValue(value);
   }
 
-  private fetchDecimalSeparator(name: string): any {
+  private fetchDecimalSeparator(name: string | null): any {
     var match = this.decimalSeparators.find(x => x.name === name);
     if (match === undefined)
     {
@@ -108,7 +106,7 @@ export class ExportComponent implements OnInit {
     return this.formGroup.controls[controlName];
   }
 
-  private parseDateSetFormControl(dateString: string, fcDate: AbstractControl): void {
+  private parseDateSetFormControl(dateString: string | null, fcDate: AbstractControl): void {
     let parsedDate = moment(dateString);
     if (parsedDate.isValid() && !parsedDate.isSame(fcDate.value))
     {

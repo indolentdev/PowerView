@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     imports: [TranslatePipe]
 })
 export class DefaultComponent implements OnInit {
-  applicationProperties: ApplicationProperties;
+  applicationProperties?: ApplicationProperties;
 
   constructor(private log: NGXLogger, private settingsService: SettingsService) { }
 

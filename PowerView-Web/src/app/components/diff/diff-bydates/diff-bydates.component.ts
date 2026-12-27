@@ -32,7 +32,7 @@ export class DiffBydatesComponent implements OnInit {
   fcFromDate = new UntypedFormControl(null);
   fcToDate = new UntypedFormControl(null);
 
-  diffValueSet: DiffValueSet;
+  diffValueSet?: DiffValueSet;
 
   constructor(private log: NGXLogger, private router: Router, private route: ActivatedRoute, private diffService: DiffService) {
   }
@@ -51,7 +51,7 @@ export class DiffBydatesComponent implements OnInit {
     });
   }
 
-  parseDateSetFormControl(dateString: string, fcDate: UntypedFormControl): void {
+  parseDateSetFormControl(dateString: string | null, fcDate: UntypedFormControl): void {
     var parsedDate = moment(dateString);
     if (parsedDate.isValid() && !parsedDate.isSame(fcDate.value))
     {

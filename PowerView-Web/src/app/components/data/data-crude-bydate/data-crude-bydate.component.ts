@@ -30,7 +30,7 @@ export class DataCrudeByDateComponent implements OnInit {
   fcLabel = new UntypedFormControl(null);
   fcDate = new UntypedFormControl(null);
 
-  labels: string[];
+  labels: string[] = [];
 
   constructor(private log: NGXLogger, private router: Router, private route: ActivatedRoute, private labelsService: LabelsService) { }
 

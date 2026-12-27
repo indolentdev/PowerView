@@ -18,19 +18,16 @@ import { MatSortModule } from '@angular/material/sort';
 })
 export class ProfileTotalTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'value', 'unit'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('profileTotalValues') profileTotalValues: ProfileTotalValue[];
+  @Input({ required: true }) profileTotalValues!: ProfileTotalValue[];
 
   constructor(private log: NGXLogger, private obisService: ObisTranslateService) {
   }
   
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'serie', start: 'asc'}) );
     this.sort.disableClear = true;
 

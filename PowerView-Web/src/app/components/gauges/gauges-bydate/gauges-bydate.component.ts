@@ -28,7 +28,7 @@ export class GaugesBydateComponent implements OnInit {
   maxDate = moment().subtract(1, 'days');
   fcDate = new UntypedFormControl(null);
 
-  gaugeValueGroupSet: GaugeValueGroupSet;
+  gaugeValueGroupSet?: GaugeValueGroupSet;
 
   constructor(private log: NGXLogger, private router: Router, private route: ActivatedRoute, private gaugesService: GaugesService) {
   }

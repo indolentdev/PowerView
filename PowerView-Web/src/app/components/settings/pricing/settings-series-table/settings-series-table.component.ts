@@ -17,11 +17,11 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsSeriesTableComponent {
   displayedColumns = ['nameSeries', 'baseSeries', 'costBreakdownTitle', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('generatorSeries') generatorSeries: GeneratorSeries[];
+  @Input({ required: true }) generatorSeries!: GeneratorSeries[];
 
   @Output('deleteGeneratorSeries') deleteAction: EventEmitter<GeneratorSeries> = new EventEmitter();
 
@@ -29,9 +29,6 @@ export class SettingsSeriesTableComponent {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({ id: 'nameSeries', start: 'asc' }));
     this.sort.disableClear = true;
 

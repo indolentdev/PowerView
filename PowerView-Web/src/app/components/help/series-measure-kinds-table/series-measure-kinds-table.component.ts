@@ -12,16 +12,13 @@ import { MatTableModule } from '@angular/material/table';
 })
 export class SeriesMeasureKindsTableComponent implements OnInit {
   displayedColumns = ['name', 'associatedTo', 'description', 'hint'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
   measureKinds = ['current', 'cumulative', 'entryAverage', 'entryDifference', 'periodDifference', 'netEntryDifference', 'hourlyPeriod', 'quarterPeriod', 'deviation'];
 
   constructor() { }
 
   ngOnInit(): void {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.refresh();
   }
 

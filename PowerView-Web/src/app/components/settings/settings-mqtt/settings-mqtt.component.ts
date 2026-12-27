@@ -20,19 +20,18 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatCheckboxModule]
 })
 export class SettingsMqttComponent implements OnInit {
-  private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;
-  formGroup: UntypedFormGroup;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
+  formGroup = new UntypedFormGroup({
+    server: new UntypedFormControl('', [Validators.required, Validators.minLength(7), Validators.maxLength(39)]),
+    port: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)]),
+    publishEnabled: new UntypedFormControl('', []),
+    clientId: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(23), Validators.pattern('^[a-zA-Z0-9]+$')])
+  });
  
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private translateService: TranslateService) {
   }
 
   ngOnInit() {
-    this.formGroup = new UntypedFormGroup({
-      server: new UntypedFormControl('', [Validators.required, Validators.minLength(7), Validators.maxLength(39)]),
-      port: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)]),
-      publishEnabled: new UntypedFormControl('', []),
-      clientId: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(23), Validators.pattern('^[a-zA-Z0-9]+$')])
-    });
     this.getMqttParams();
   }
 

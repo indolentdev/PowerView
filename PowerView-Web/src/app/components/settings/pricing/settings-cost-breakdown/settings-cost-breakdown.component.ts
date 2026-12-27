@@ -29,20 +29,24 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsCostBreakdownTableComponent, SettingsCostBreakdownEntryTableComponent, SettingsCostBreakdownEntryComponent]
 })
 export class SettingsCostBreakdownComponent {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    title: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
+    currency: new UntypedFormControl('', [Validators.required]),
+    vat: new UntypedFormControl('', [Validators.required, Validators.min(0), Validators.max(100)]),
+  });
   @ViewChild('form', { static: true }) form;
 
   currencies = ['DKK', 'EUR']; // TODO: Get these from the server..
 
-  costBreakdowns: CostBreakdownWithPeriod[];
-  selectedCostBreakdown: CostBreakdownWithPeriod;
-  selectedCostBreakdownTitle: string;
-  entryClear: string; // changing this will cause the entry-component to clear itself
+  costBreakdowns?: CostBreakdownWithPeriod[];
+  selectedCostBreakdown?: CostBreakdownWithPeriod;
+  selectedCostBreakdownTitle?: string;
+  entryClear?: string; // changing this will cause the entry-component to clear itself
 
-  entryCreateMode: boolean;
-  costBreakdownEntryEdit: CostBreakdownEntry;
+  entryCreateMode?: boolean;
+  costBreakdownEntryEdit?: CostBreakdownEntry;
 
   constructor(private log: NGXLogger, public dialog: MatDialog, private settingsService: SettingsService, private snackBar: MatSnackBar, private translateService: TranslateService) {    
   }
@@ -51,24 +55,18 @@ export class SettingsCostBreakdownComponent {
     this.costBreakdowns = [];
 
     this.entryCreateMode = true;
-    this.costBreakdownEntryEdit = null;
-
-    this.formGroup = new UntypedFormGroup({
-      title: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(30)]),
-      currency: new UntypedFormControl('', [Validators.required]),
-      vat: new UntypedFormControl('', [Validators.required, Validators.min(0), Validators.max(100)]),
-    });
+    this.costBreakdownEntryEdit = undefined;
 
     this.getCostBreakdowns();
   }
 
   reset() {
     this.form.resetForm();
-    this.selectedCostBreakdown = null;
+    this.selectedCostBreakdown = undefined;
     this.getCostBreakdowns();
 
     this.entryCreateMode = true;
-    this.costBreakdownEntryEdit = null;
+    this.costBreakdownEntryEdit = undefined;
   }
 
   private getCostBreakdowns(): void {
@@ -96,7 +94,7 @@ export class SettingsCostBreakdownComponent {
       this.log.debug("Add ok");
       this.translateService.get('forms.settings.pricing.costBreakdown.confirmAdd').subscribe(message => {
         this.snackBarRef = this.snackBar.open(message, undefined, { duration: 4000 });
-        this.selectedCostBreakdownTitle = null;
+        this.selectedCostBreakdownTitle = undefined;
         this.reset();
       });
     }, err => {
@@ -133,7 +131,7 @@ export class SettingsCostBreakdownComponent {
       return;
     }
 
-    let costBreakdown = this.costBreakdowns.find((x) => x.title == this.selectedCostBreakdownTitle);
+    let costBreakdown = this.costBreakdowns?.find((x) => x.title == this.selectedCostBreakdownTitle);
 
     this.selectedCostBreakdown = costBreakdown;
   }
@@ -163,7 +161,7 @@ export class SettingsCostBreakdownComponent {
         this.log.debug("Delete ok");
         this.translateService.get('forms.settings.pricing.costBreakdown.confirmActionDelete').subscribe(message => {
           this.snackBarRef = this.snackBar.open(message, undefined, { duration: 4000 });
-          this.selectedCostBreakdownTitle = null;
+          this.selectedCostBreakdownTitle = undefined;
           this.reset();
         });
       }, err => {
@@ -263,6 +261,7 @@ export class SettingsCostBreakdownComponent {
 
     if (this.selectedCostBreakdown == null) {
       this.log.info("Skipping delete cost breakdown entry. No selected cost breakdown");
+      return;
     }
 
     this.dismissSnackBar();

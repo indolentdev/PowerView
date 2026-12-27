@@ -27,16 +27,16 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatDatepickerModule]
 })
 export class SettingsCostBreakdownEntryComponent {
-  private snackBarRef: MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  formGroup: UntypedFormGroup;
+  formGroup!: UntypedFormGroup;
   @ViewChild('form', { static: true }) form;
 
-  @Input('costBreakdownTitle') costBreakdownTitle: string;
-  @Input('costBreakdownCurrency') costBreakdownCurrency: string;
-  @Input('createMode') createMode: boolean;
-  @Input('clear') clear: string;
-  @Input('editEntry') editEntry: CostBreakdownEntry;
+  @Input({ required: true }) costBreakdownTitle!: string;
+  @Input({ required: true }) costBreakdownCurrency!: string;
+  @Input({ required: true }) createMode!: boolean;
+  @Input({ required: true }) clear!: string;
+  @Input({ required: true }) editEntry!: CostBreakdownEntry;
 
   @Output('addCostBreakdownEntry') addAction: EventEmitter<CostBreakdownEntry> = new EventEmitter();
   @Output('updateCostBreakdownEntry') updateAction: EventEmitter<CostBreakdownEntry> = new EventEmitter();

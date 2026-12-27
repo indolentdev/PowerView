@@ -59,7 +59,7 @@ export class ExportGaugesQuarterlyComponent implements OnInit {
   }
 
   private getRows(exportSeriesSet: ExportSeriesGaugeSet): any[] {
-    let data = [];
+    let data: any[] = [];
 
     for (let ix = 0; ix < exportSeriesSet.timestamps.length; ix++) {
       let row = {};

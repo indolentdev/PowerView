@@ -25,10 +25,10 @@ export class SettingsImportEnergiDataServiceComponent {
   channels = [ 'DK1', 'DK2' ]; // TODO Get these from the server..
   currencies = ['DKK', 'EUR']; // TODO: Get these from the server..
 
-  formGroup: UntypedFormGroup;
+  formGroup!: UntypedFormGroup;
   @ViewChild('form', { static: true }) form;
 
-  @Input('clear') clear: string;
+  @Input({ required: true }) clear!: string;
   @Output('addImport') addAction: EventEmitter<ImportCreate> = new EventEmitter();
 
   minDateFrom = moment("2020-01-01T00:00:00Z");

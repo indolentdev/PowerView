@@ -16,8 +16,8 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, MatButtonModule, SettingsSeriesColorsTableComponent]
 })
 export class SettingsSeriesColorsComponent implements OnInit {
-  private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;
-  serieColorSet: SerieColorSet;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
+  serieColorSet?: SerieColorSet;
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private translateService: TranslateService) {
   }
@@ -36,6 +36,8 @@ export class SettingsSeriesColorsComponent implements OnInit {
     if (this.snackBarRef != null) {
       this.snackBarRef.dismiss();
     }
+
+    if (this.serieColorSet === undefined) return;
 
     this.log.debug("Saving", this.serieColorSet);
 

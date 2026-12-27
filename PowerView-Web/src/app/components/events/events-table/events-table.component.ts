@@ -20,19 +20,16 @@ import { MatSortModule } from '@angular/material/sort';
 })
 export class EventsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['detectTimestamp', 'label', 'event', 'state', 'details' ];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('eventSet') eventSet: EventSet;
+  @Input({ required: true }) eventSet!: EventSet;
 
   constructor(private log: NGXLogger, @Inject(LOCALE_ID) private locale: string, private translateService: TranslateService) {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'detectTimestamp', start: 'desc'}) );
     this.sort.disableClear = true;
 
@@ -52,7 +49,7 @@ export class EventsTableComponent implements OnInit, OnChanges {
 
   private refresh(): void {
     if (this.dataSource != null && this.eventSet != null) {
-      let rows = [];
+      let rows: any[] = [];
       for (let item of this.eventSet.items) {
         let row:any = item;
 

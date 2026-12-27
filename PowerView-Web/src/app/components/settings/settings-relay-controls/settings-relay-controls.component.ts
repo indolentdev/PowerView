@@ -31,22 +31,30 @@ class CrossFieldErrorMatcher implements ErrorStateMatcher {
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsRelayControlsTableComponent]
 })
 export class SettingsRelayControlsComponent implements OnInit {
-  private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
 
-  disconnectControlOptions: any[];
-  evaluationSerieOptions: any[];
-  durationMinuteOptions: number[];
-  disconnectRuleSet: DisconnectRuleSet;
+  disconnectControlOptions: any[] = [];
+  evaluationSerieOptions: any[] = [];
+  durationMinuteOptions: number[] = [];
+  disconnectRuleSet?: DisconnectRuleSet;
 
-  private helpRelayName: string;
-  private helpSerieName: string;
-  private helpDuration: string;
-  private helpDisconnectToConnect: string;
-  private helpConnectToDisconnect: string;
-  private helpUnit: string;
-  helpText: string;
+  private helpRelayName = "-";
+  private helpSerieName = "-";
+  private helpDuration = "-";
+  private helpDisconnectToConnect = "-";
+  private helpConnectToDisconnect = "-";
+  private helpUnit = "-";
+  helpText?: string;
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    relayName: new UntypedFormControl('', [Validators.required]),
+    serieName: new UntypedFormControl('', [Validators.required]),
+    durationMinutes: new UntypedFormControl('', [Validators.required]),
+    disconnectToConnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)]),
+    connectToDisconnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)])
+  },
+    this.connectToDisconnectValueLessThan
+  );
   errorMatcher = new CrossFieldErrorMatcher();
   @ViewChild('form', { static: true }) form;
 
@@ -61,16 +69,6 @@ export class SettingsRelayControlsComponent implements OnInit {
     this.helpRelayName = this.helpSerieName = this.helpDuration = this.helpDisconnectToConnect = this.helpConnectToDisconnect = this.helpUnit = "-";
     this.updateHelpText();
 
-    this.formGroup = new UntypedFormGroup({
-      relayName: new UntypedFormControl('', [Validators.required]),
-      serieName: new UntypedFormControl('', [Validators.required]),
-      durationMinutes: new UntypedFormControl('', [Validators.required]),
-      disconnectToConnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)]),
-      connectToDisconnectValue: new UntypedFormControl('', [Validators.required, Validators.min(1), Validators.max(65535)])
-    }, 
-      this.connectToDisconnectValueLessThan
-    );
-    
     this.getDisconnectRuleOptions()
     this.getDisconnectRules();
   }

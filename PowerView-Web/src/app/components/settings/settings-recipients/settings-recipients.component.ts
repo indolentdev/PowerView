@@ -24,20 +24,18 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, SettingsRecipientsTableComponent]
 })
 export class SettingsRecipientsComponent implements OnInit {
-  private snackBarRef:  MatSnackBarRef<SimpleSnackBar>;
-  emailRecipientSet: EmailRecipientSet;
-  formGroup: UntypedFormGroup;
+  private snackBarRef?: MatSnackBarRef<SimpleSnackBar>;
+  emailRecipientSet?: EmailRecipientSet;
+  formGroup = new UntypedFormGroup({
+    name: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
+    emailAddress: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
+  });
   @ViewChild('form', { static: true }) form;
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private obisService: ObisTranslateService, private translateService: TranslateService) {
   }
 
   ngOnInit() {
-    this.formGroup = new UntypedFormGroup({
-      name: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
-      emailAddress: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
-    });
-    
     this.getEmailRecipients();
   }
 

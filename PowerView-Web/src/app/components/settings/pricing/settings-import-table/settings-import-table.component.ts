@@ -20,11 +20,11 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 export class SettingsImportTableComponent {
 
   displayedColumns = ['label', 'channel', 'currency', 'fromTimestamp', 'currentTimestamp', 'enabled', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('imports') imports: Import[];
+  @Input({ required: true }) imports!: Import[];
 
   @Output('toggleImport') toggleAction: EventEmitter<Import> = new EventEmitter();
   @Output('deleteImport') deleteAction: EventEmitter<Import> = new EventEmitter();
@@ -33,9 +33,6 @@ export class SettingsImportTableComponent {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({ id: 'label', start: 'asc' }));
     this.sort.disableClear = true;
 

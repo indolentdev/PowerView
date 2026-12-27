@@ -17,9 +17,9 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsProfileGraphsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['title', 'interval', 'series', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @Input('profileGraphs') profileGraphs: ProfileGraph[];
+  @Input({ required: true }) profileGraphs!: ProfileGraph[];
 
   @Output('editProfileGraph') editAction: EventEmitter<ProfileGraph> = new EventEmitter();
   @Output('deleteProfileGraph') deleteAction: EventEmitter<ProfileGraph> = new EventEmitter();
@@ -29,9 +29,6 @@ export class SettingsProfileGraphsTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.refresh();
   }
 
@@ -45,7 +42,7 @@ export class SettingsProfileGraphsTableComponent implements OnInit, OnChanges {
   private refresh(): void {
     if (this.dataSource != null && this.profileGraphs != null) {
 
-      let rows = [];
+      let rows: any[] = [];
       this.profileGraphs.forEach((pg, index) => { 
         let row: any = pg;
 

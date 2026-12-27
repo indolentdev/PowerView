@@ -19,11 +19,11 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsRelayControlsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['nameSerie', 'evaluationSerie', 'durationMinutes', 'disconnectToConnectValue', 'connectToDisconnectValue', 'actions'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('disconnectRuleSet') disconnectRuleSet: DisconnectRuleSet;
+  @Input({ required: true }) disconnectRuleSet!: DisconnectRuleSet;
 
   @Output('deleteDisconnectRule') deleteAction: EventEmitter<DisconnectRule> = new EventEmitter();
 
@@ -31,9 +31,6 @@ export class SettingsRelayControlsTableComponent implements OnInit, OnChanges {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'nameSerie', start: 'asc'}) );
     this.sort.disableClear = true;
 
@@ -53,7 +50,7 @@ export class SettingsRelayControlsTableComponent implements OnInit, OnChanges {
 
   private refresh(): void {
     if (this.dataSource != null && this.disconnectRuleSet != null) {
-      let rows = [];
+      let rows: any[] = [];
       rows = this.obisService.AddSerieProperty(this.disconnectRuleSet.items, "nameLabel", "nameObisCode", "nameSerie");
       rows = this.obisService.AddSerieProperty(rows, "evaluationLabel", "evaluationObisCode", "evaluationSerie");
       this.dataSource.data = rows;

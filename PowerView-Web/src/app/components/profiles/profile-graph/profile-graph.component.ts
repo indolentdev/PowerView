@@ -21,11 +21,11 @@ import { HighchartsChartComponent } from 'highcharts-angular';
 export class ProfileGraphComponent implements OnInit {
   chartOptions: any;
 
-  private decimalSep: string;
-  private thousandSep: string;
+  private decimalSep = "";
+  private thousandSep = "";
 
-  @Input('profileGraph') profileGraph: Profile;
-  @Input('timeFormat') timeFormat: string;
+  @Input({ required: true }) profileGraph!: Profile;
+  @Input({ required: true }) timeFormat!: string;
 
   constructor(private log: NGXLogger, @Inject(LOCALE_ID) private locale: string, private obisService: ObisTranslateService, private translateService: TranslateService) {
   }
@@ -178,7 +178,7 @@ export class ProfileGraphComponent implements OnInit {
   }
 
   private localizeTimestamps(utcTimestamps: string[], format: string): string[] {
-    var localTimestamps = [];
+    var localTimestamps: string[] = [];
     for (var i = 0; i < utcTimestamps.length; i++) {
       var m = moment(utcTimestamps[i], moment.ISO_8601);
       var local = m.format(format);
@@ -206,7 +206,7 @@ export class ProfileGraphComponent implements OnInit {
   private GetSeries(profileSeries: ProfileSerie[]): any[] {
     var series = this.obisService.AddSerieProperty(profileSeries)
 
-    var chartSeries = [];
+    var chartSeries: any[] = [];
     for (let serie of series) {
       var serieName = serie.serie;
       var serieId = serieName.split(' ').join('-').toLowerCase();

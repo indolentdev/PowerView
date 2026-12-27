@@ -14,10 +14,10 @@ import { MatButtonModule } from '@angular/material/button';
     imports: [TranslatePipe, RouterLink, MatMenuModule, MatButtonModule]
 })
 export class TopComponent implements OnInit {
-  dayProfilePages: string[];
-  monthProfilePages: string[];
-  yearProfilePages: string[];
-  decadeProfilePages: string[];
+  dayProfilePages: string[] = [];
+  monthProfilePages: string[] = [];
+  yearProfilePages: string[] = [];
+  decadeProfilePages: string[] = [];
 
   constructor(private log: NGXLogger, private menuService: MenuService) { }
 

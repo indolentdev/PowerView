@@ -19,19 +19,16 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class SettingsSeriesColorsTableComponent implements OnInit, OnChanges {
   displayedColumns = ['serie', 'color'];
-  dataSource: MatTableDataSource<any>;
+  dataSource = new MatTableDataSource<any>([]);
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort!: MatSort;
 
-  @Input('serieColorSet') serieColorSet: SerieColorSet;
+  @Input({ required: true }) serieColorSet!: SerieColorSet;
 
   constructor(private log: NGXLogger, private obisService: ObisTranslateService) {
   }
 
   ngOnInit() {
-    let empty = [];
-    this.dataSource = new MatTableDataSource<any>(empty);
-
     this.sort.sort(<MatSortable>({id: 'serie', start: 'asc'}) );
     this.sort.disableClear = true;
 

@@ -38,11 +38,16 @@ export class ExportCostBreakdownComponent {
   minDateTo = moment("2010-01-02T00:00:00Z");
   maxDateTo = this.absoluteMaxDateTo.clone();;
 
-  titles: string[];
+  titles: string[] = [];
 
-  decimalSeparators: any[];
+  decimalSeparators: any[] = [];
 
-  formGroup: UntypedFormGroup;
+  formGroup = new UntypedFormGroup({
+    title: new UntypedFormControl('', [Validators.required]),
+    fromDate: new UntypedFormControl('', [Validators.required]),
+    toDate: new UntypedFormControl('', [Validators.required]),
+    decimalSeparator: new UntypedFormControl('', [Validators.required])
+  });
   @ViewChild('form', { static: true }) form;
 
   @Output('export') exportAction: EventEmitter<ExportTitleSpec> = new EventEmitter();
@@ -51,13 +56,6 @@ export class ExportCostBreakdownComponent {
   }
 
   ngOnInit() {
-    this.formGroup = new UntypedFormGroup({
-      title: new UntypedFormControl('', [Validators.required]),
-      fromDate: new UntypedFormControl('', [Validators.required]),
-      toDate: new UntypedFormControl('', [Validators.required]),
-      decimalSeparator: new UntypedFormControl('', [Validators.required])
-    });
-
     this.getTitles();
     this.decimalSeparators = [{ name: "locale", value: "locale" }, { name: "dot", value: "." }, { name: "comma", value: "," }];
 
@@ -94,7 +92,7 @@ export class ExportCostBreakdownComponent {
     this.getControl("decimalSeparator").patchValue(value);
   }
 
-  private fetchDecimalSeparator(name: string): any {
+  private fetchDecimalSeparator(name: string | null): any {
     var match = this.decimalSeparators.find(x => x.name === name);
     if (match === undefined) {
       match = this.fetchDecimalSeparator("locale");
@@ -106,7 +104,7 @@ export class ExportCostBreakdownComponent {
     return this.formGroup.controls[controlName];
   }
 
-  private parseDateSetFormControl(dateString: string, fcDate: AbstractControl): void {
+  private parseDateSetFormControl(dateString: string | null, fcDate: AbstractControl): void {
     let parsedDate = moment(dateString);
     if (parsedDate.isValid() && !parsedDate.isSame(fcDate.value)) {
       fcDate.setValue(parsedDate);
