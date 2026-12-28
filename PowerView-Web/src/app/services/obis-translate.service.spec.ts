@@ -64,7 +64,6 @@ describe('ObisService', () => {
 
     // Assert
     verify(translateService.get("serie.theObis"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('AddRegisterProperty should add serie property', () => {
@@ -153,7 +152,6 @@ describe('ObisService', () => {
 
     // Assert
     verify(translateService.get("serie.theObis"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('AddSerieProperty should add serie property', () => {

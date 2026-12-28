@@ -1,6 +1,6 @@
 import { APP_BASE_HREF } from '@angular/common';
 import { EventEmitter } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { NGXLogger } from 'ngx-logger';
 import { Observable, of } from 'rxjs';
@@ -30,10 +30,10 @@ describe('TopComponent', () => {
     //    { path: 'home', component: XxxComponent }
   ];
     
-  beforeEach(waitForAsync(() => {
+  beforeEach(async () => {
     menuService = mock(MenuService);
 
-    TestBed.configureTestingModule({
+    await TestBed.configureTestingModule({
     imports: [TopComponent, RouterModule.forRoot(routes, {}),
         MatMenuModule,
         MatButtonModule],
@@ -47,7 +47,7 @@ describe('TopComponent', () => {
     ]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     profileGraphPagesChange = new EventEmitter();
@@ -66,22 +66,18 @@ describe('TopComponent', () => {
 
   it('should get day profile pages', () => {
     verify(menuService.getProfilePageNames("day"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('should get month profile pages', () => {
     verify(menuService.getProfilePageNames("month"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('should get year profile pages', () => {
     verify(menuService.getProfilePageNames("year"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('should get decade profile pages', () => {
     verify(menuService.getProfilePageNames("decade"));
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 
   it('should refresh pages on signal', () => {
@@ -92,6 +88,5 @@ describe('TopComponent', () => {
 
     // Assert
     verify(menuService.getProfilePageNames(anyString())).times(2*4);  // 2 for ngOnInit and emit, 4 for day/month/year/decade
-    expect().nothing(); // suppress Spec has no expectations warning
   });
 });

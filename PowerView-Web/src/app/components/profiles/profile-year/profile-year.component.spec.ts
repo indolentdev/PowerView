@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
@@ -35,8 +35,8 @@ describe('ProfileYearComponent', () => {
   let log = mock(NGXLogger);    
   let profileService = mock(ProfileService);
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [ProfileYearComponent, ProfileTotalTableComponent, ProfileGraphComponent, ProfileComponent, RouterTestingModule.withRoutes([]),
         ReactiveFormsModule,
         BrowserAnimationsModule,
@@ -56,7 +56,7 @@ describe('ProfileYearComponent', () => {
     ]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ProfileYearComponent);

@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../../app.config";
@@ -20,8 +20,8 @@ describe('SettingsProfileGraphsTableComponent', () => {
   let log = mock(NGXLogger);    
   let obisService = mock(ObisTranslateService);
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [SettingsProfileGraphsTableComponent, BrowserAnimationsModule,
         MatSortModule,
         MatTableModule],
@@ -34,7 +34,7 @@ describe('SettingsProfileGraphsTableComponent', () => {
     ]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SettingsProfileGraphsTableComponent);

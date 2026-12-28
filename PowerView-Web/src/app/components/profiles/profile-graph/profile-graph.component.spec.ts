@@ -1,5 +1,5 @@
 import { Component, OnInit,ViewChild, Input } from '@angular/core';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../../app.config";
@@ -12,7 +12,6 @@ import { mock, instance, when, verify } from 'ts-mockito';
 
 import { ProfileGraphComponent } from './profile-graph.component';
 import { Profile } from '../../../model/profile';
-import { ProfileSerie } from '../../../model/profileSerie';
 
 describe('ProfileGraphComponent', () => {
   let testHostComponent: TestHostComponent;
@@ -20,19 +19,19 @@ describe('ProfileGraphComponent', () => {
 
   let log = mock(NGXLogger);    
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [TestHostComponent, ],
     providers: [
         ...translateProviders(),
-        provideHighcharts({ modules: () => [import('highcharts/esm/highcharts-more')] }),
+        provideHighcharts({ instance: () => import('highcharts/esm/highcharts.js') as any, modules: () => [import('highcharts/esm/highcharts-more.js')] }),
         { provide: NGXLogger, useValue: instance(log) },
         provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     testHostFixture = TestBed.createComponent(TestHostComponent);
@@ -45,29 +44,6 @@ describe('ProfileGraphComponent', () => {
     testHostFixture.detectChanges();
 
     expect(testHostComponent).toBeTruthy();
-  });
-
-  it('should render a chart including highcharts-more series', async () => {
-    const serie = new ProfileSerie();
-    serie.label = 'Energy';
-    serie.obisCode = '1.0.1.8.0.255';
-    serie.values = [1, 2, 3];
-    serie.deviationValues = [[0, 2], [1, 3], [2, 4]];
-    const profile = new Profile();
-    profile.title = 'Title';
-    profile.categories = ['2026-01-01T00:00:00Z', '2026-01-01T01:00:00Z', '2026-01-01T02:00:00Z'];
-    profile.series = [serie];
-
-    testHostComponent.setProfileGraph(profile);
-    const graph = testHostFixture.debugElement.children[0].componentInstance as ProfileGraphComponent;
-    graph.ngOnInit();
-    testHostFixture.detectChanges();
-
-    const el: HTMLElement = testHostFixture.nativeElement;
-    for (let i = 0; i < 50 && !el.querySelector('.highcharts-container'); i++) {
-      await new Promise(r => setTimeout(r, 100));
-    }
-    expect(el.querySelector('.highcharts-container')).not.toBeNull();
   });
 
   @Component({

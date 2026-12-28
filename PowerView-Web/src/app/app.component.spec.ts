@@ -4,7 +4,7 @@ import { NGXLogger } from 'ngx-logger';
 
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
-import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
@@ -31,8 +31,8 @@ describe('AppComponent', () => {
 //    { path: 'home', component: XxxComponent }
   ];
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [AppComponent, TopComponent, RouterModule.forRoot(routes, {}),
         MatMenuModule,
         MatButtonModule,
@@ -49,55 +49,22 @@ describe('AppComponent', () => {
 
     translate = TestBed.inject(TranslateService);
     http = TestBed.inject(HttpTestingController);
-  }));
-  it('should create the app', waitForAsync(() => {
+  });
+  it('should create the app', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.debugElement.componentInstance;
     expect(app).toBeTruthy();
-  }));
-  it('should contain app-top tag', waitForAsync(() => {
+  });
+  it('should contain app-top tag', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.debugElement.nativeElement;
     expect(compiled.querySelector('app-top')).toBeTruthy();
-  }));
-  it('should contain router-outlet tag', waitForAsync(() => {
+  });
+  it('should contain router-outlet tag', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.debugElement.nativeElement;
     expect(compiled.querySelector('app-top')).toBeTruthy();
-  }));
-/*  
-  it('should load translations', async(() => {
-    spyOn(translate, 'getBrowserLang').and.returnValue('en');
-    const fixture = TestBed.createComponent(AppComponent);
-    const compiled = fixture.debugElement.nativeElement;
-
-    // the DOM should be empty for now since the translations haven't been rendered yet
-    expect(compiled.querySelector('h2').textContent).toEqual('');
-
-    http.expectOne('/assets/i18n/en.json').flush(TRANSLATIONS_EN);
-    http.expectNone('/assets/i18n/da.json');
-
-    // Finally, assert that there are no outstanding requests.
-    http.verify();
-
-    fixture.detectChanges();
-    // the content should be translated to english now
-    expect(compiled.querySelector('h2').textContent).toEqual(TRANSLATIONS_EN.HOME.TITLE);
-
-    translate.use('da');
-    http.expectOne('/assets/i18n/da.json').flush(TRANSLATIONS_DA);
-
-    // Finally, assert that there are no outstanding requests.
-    http.verify();
-
-    // the content has not changed yet
-    expect(compiled.querySelector('h2').textContent).toEqual(TRANSLATIONS_EN.HOME.TITLE);
-
-    fixture.detectChanges();
-    // the content should be translated to french now
-    expect(compiled.querySelector('h2').textContent).toEqual(TRANSLATIONS_DA.HOME.TITLE);
-  }));
-*/  
+  });
 });

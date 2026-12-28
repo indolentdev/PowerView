@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
@@ -31,8 +31,8 @@ describe('EventsLatestComponent', () => {
   let log = mock(NGXLogger);
   let eventsService = mock(EventsService);
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
     imports: [EventsLatestComponent, EventsTableComponent, RouterTestingModule.withRoutes([]),
         ReactiveFormsModule,
         BrowserAnimationsModule,
@@ -49,7 +49,7 @@ describe('EventsLatestComponent', () => {
     ]
 })
     .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     when(eventsService.getLatestEvents()).thenReturn(of(new EventSet()));

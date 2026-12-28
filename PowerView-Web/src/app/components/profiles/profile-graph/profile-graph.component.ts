@@ -103,7 +103,7 @@ export class ProfileGraphComponent implements OnInit {
 
       tooltip: {
         useHTML:true,
-        formatter: function () { // the "this" reference is changed by the function..
+        formatter: function (this: any): string { // the "this" reference is changed by the function..
           var tooltipHtml = this.x + '<table>';
           for (let point of this.points) {
             let val = point.y;
@@ -269,7 +269,7 @@ export class ProfileGraphComponent implements OnInit {
       title: titleResource == undefined ? {text: null} : {text: this.translateYAxis(titleResource), style: {color: "black"}},
       showEmpty: false,
       labels: titleResource == undefined ? {enabled:false} : {
-        formatter: function() { 
+        formatter: function(this: any): string { 
           var unit = this.axis.series[0].options.unit;
           return self.formatValue(this.value) + " " + unit; 
         }, 

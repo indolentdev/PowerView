@@ -3,9 +3,10 @@
 #ng test
 #ng test --watch=false
 ng test --no-watch --no-progress
-if [ $? -ne 0 ]
+retVal=$?
+if [ $retVal -ne 0 ]
 then
-  echo ng test returned $?
+  echo ng test returned $retVal
   cd ..
   exit 1
 fi
