@@ -13,7 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { MatSelectModule, MatSelectChange } from '@angular/material/select';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 const labelParam = "label";
 const dateParam = "date";
@@ -55,7 +55,7 @@ export class DataCrudeByDateComponent implements OnInit {
     });
   }
 
-  labelChangeEvent(event) {
+  labelChangeEvent(event: MatSelectChange) {
     if (event == null) return;
     if (event.value == null) return;
 

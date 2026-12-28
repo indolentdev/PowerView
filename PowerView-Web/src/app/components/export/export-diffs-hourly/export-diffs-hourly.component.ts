@@ -62,7 +62,7 @@ export class ExportDiffsHourlyComponent implements OnInit {
     let data: any[] = [];
 
     for (let ix = 0; ix < exportSeriesSet.periods.length; ix++) {
-      let row = {};
+      let row: Record<string, any> = {};
 
       let name = "";
       exportSeriesSet.series.forEach(s => {

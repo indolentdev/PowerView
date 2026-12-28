@@ -36,7 +36,7 @@ export class SettingsCostBreakdownComponent {
     currency: new UntypedFormControl('', [Validators.required]),
     vat: new UntypedFormControl('', [Validators.required, Validators.min(0), Validators.max(100)]),
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   currencies = ['DKK', 'EUR']; // TODO: Get these from the server..
 

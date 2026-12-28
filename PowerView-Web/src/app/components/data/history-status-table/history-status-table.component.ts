@@ -24,7 +24,7 @@ export class HistoryStatusTableComponent {
   @Input({ required: true }) historyStatus!: HistoryStatus;
 
   constructor(private log: NGXLogger) {
-    let empty = [];
+    let empty: any[] = [];
     this.dataSource = new MatTableDataSource<any>(empty);
   }
 
@@ -43,7 +43,7 @@ export class HistoryStatusTableComponent {
     this.refresh(changes.historyStatus.currentValue);
   }
 
-  private refresh(values): void {
+  private refresh(values: any): void {
     if (values == undefined || values == null) {
       this.dataSource.data = [];
       return;

@@ -17,7 +17,7 @@ export class ScalerPipe implements PipeTransform {
     return pow.toFixed(decimals);
   }
 
-  private getDecimalPlaces(x, watchdog) {
+  private getDecimalPlaces(x: number, watchdog: number) {
     x = Math.abs(x);
     watchdog = watchdog || 20;
     var i = 0;

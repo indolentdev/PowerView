@@ -59,7 +59,7 @@ export class ExportCostBreakdownQuarterlyComponent {
       let data: any[] = [];
   
       for (let ix = 0; ix < exportCb.periods.length; ix++) {
-        let row = {};
+        let row: Record<string, any> = {};
         let propName = "";
   
         let period = exportCb.periods[ix];

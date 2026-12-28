@@ -36,7 +36,7 @@ export class SettingsSeriesComponent {
     series: new UntypedFormControl('', [Validators.required]),
     label: new UntypedFormControl('', [Validators.required, Validators.minLength(1), Validators.maxLength(25)])
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   generatorSeries?: GeneratorSeries[];
   costBreakdowns: CostBreakdownWithPeriod[] = [];

@@ -52,7 +52,7 @@ export class DataCrudeAddComponent implements OnInit {
     date: new FormControl<any>({ value: '', disabled: true }, [Validators.required]),
     value: new FormControl<any>({ value: '', disabled: true }, [Validators.required]),
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
   @ViewChild('formDirective') private formDirective!: NgForm;
 
   constructor(private log: NGXLogger, private labelsService: LabelsService, private obisService: ObisService, private crudeDataService: CrudeDataService, private obisTranslateService: ObisTranslateService, private translateService: TranslateService, private snackBar: MatSnackBar) { }
@@ -102,7 +102,7 @@ export class DataCrudeAddComponent implements OnInit {
     });    
   }
 
-  private registerOnChange(selectedRegister) {
+  private registerOnChange(selectedRegister: any) {
     if (selectedRegister == null) return;
 
     this.selectedRegister = selectedRegister.obisCode;
@@ -176,11 +176,11 @@ export class DataCrudeAddComponent implements OnInit {
 
 
   public getControl(controlName: string): AbstractControl {
-    return this.formGroup.controls[controlName];
+    return this.formGroup.get(controlName)!;
   }
 
   public hasError(controlName: string, errorName: string) {
-    return this.formGroup.controls[controlName].hasError(errorName);
+    return this.formGroup.get(controlName)!.hasError(errorName);
   }
 
   public submitForm(formGroupValue: any) {

@@ -30,7 +30,7 @@ export class SettingsRecipientsComponent implements OnInit {
     name: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
     emailAddress: new UntypedFormControl('', [Validators.required, Validators.minLength(3), Validators.max(39)]),
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private obisService: ObisTranslateService, private translateService: TranslateService) {
   }

@@ -14,7 +14,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
+import { MatSelectModule, MatSelectChange } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 const labelParam = "label";
@@ -48,7 +48,7 @@ export class ExportComponent implements OnInit {
     toDate: new UntypedFormControl('', [Validators.required]),
     decimalSeparator: new UntypedFormControl('', [Validators.required])
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   @Output('export') exportAction: EventEmitter<ExportSpec> = new EventEmitter();
 
@@ -139,14 +139,14 @@ export class ExportComponent implements OnInit {
     this.navigate({ to: event.value.toISOString() });
   }
 
-  labelsChangeEvent(event) {
+  labelsChangeEvent(event: MatSelectChange) {
     if (event == null) return;
     if (event.value == null) return;
 
     this.navigate({ label: event.value });
   }
 
-  decimalSeparatorChangeEvent(event) {
+  decimalSeparatorChangeEvent(event: MatSelectChange) {
     if (event == null) return;
     if (event.value == null) return;
 

@@ -26,7 +26,7 @@ export class SettingsImportEnergiDataServiceComponent {
   currencies = ['DKK', 'EUR']; // TODO: Get these from the server..
 
   formGroup!: UntypedFormGroup;
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   @Input({ required: true }) clear!: string;
   @Output('addImport') addAction: EventEmitter<ImportCreate> = new EventEmitter();

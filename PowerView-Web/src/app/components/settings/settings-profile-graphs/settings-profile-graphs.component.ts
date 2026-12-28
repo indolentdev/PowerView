@@ -41,7 +41,7 @@ export class SettingsProfileGraphsComponent implements OnInit {
     interval: new FormControl({value:'', disabled:true}, [Validators.required]),
     series: new FormControl<any>({value:'', disabled:true}, [Validators.required])
   });
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   createMode: boolean = true;
   updateProfileGraphId: any;
@@ -120,17 +120,21 @@ export class SettingsProfileGraphsComponent implements OnInit {
         }
       });
 
-      const result = this.groupBy(sorted, (pg) => pg.period + pg.page);
+      const result = this.groupBy(sorted, (pg: ProfileGraph) => pg.period + pg.page);
       this.profileGraphGroups = Object.values(result);
     });
   }
 
-  private groupBy(xs, f) {
-    return xs.reduce((r, v, i, a, k = f(v)) => ((r[k] || (r[k] = [])).push(v), r), {});
+  private groupBy<T>(xs: T[], f: (x: T) => string): Record<string, T[]> {
+    return xs.reduce((r, v) => {
+      const k = f(v);
+      (r[k] || (r[k] = [])).push(v);
+      return r;
+    }, {} as Record<string, T[]>);
   }
 
   public hasError(controlName: string, errorName: string) {
-    return this.formGroup.controls[controlName].hasError(errorName);
+    return this.formGroup.get(controlName)!.hasError(errorName);
   }
 
   public submitForm(formGroupValue: any) {

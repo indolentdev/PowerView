@@ -28,7 +28,7 @@ export class DataCrudeTableComponent implements OnInit, OnChanges {
   @Output('deleteCrudeValue') deleteAction: EventEmitter<CrudeValue> = new EventEmitter();
 
   constructor(private log: NGXLogger, private obisService: ObisTranslateService) {
-    let empty = [];
+    let empty: any[] = [];
     this.dataSource = new MatTableDataSource<any>(empty);
   }
 
@@ -42,7 +42,7 @@ export class DataCrudeTableComponent implements OnInit, OnChanges {
     this.refresh(changes.crudeValues.currentValue);
   }
 
-  private refresh(values): void {
+  private refresh(values: any[] | null | undefined): void {
     if (values == undefined || values == null) {
       this.dataSource.data = [];
       return;

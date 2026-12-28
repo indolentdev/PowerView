@@ -56,7 +56,7 @@ export class SettingsRelayControlsComponent implements OnInit {
     this.connectToDisconnectValueLessThan
   );
   errorMatcher = new CrossFieldErrorMatcher();
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   constructor(private log: NGXLogger, private settingsService: SettingsService, private snackBar: MatSnackBar, private obisService: ObisTranslateService, private translateService: TranslateService) {
   }
@@ -102,7 +102,7 @@ export class SettingsRelayControlsComponent implements OnInit {
   }
 
   public hasError(controlName: string, errorName: string) {
-    return this.formGroup.controls[controlName].hasError(errorName);
+    return this.formGroup.get(controlName)!.hasError(errorName);
   }
 
   public submitForm(formGroupValue: any) {
@@ -114,8 +114,8 @@ export class SettingsRelayControlsComponent implements OnInit {
 
     var disconnectRule: DisconnectRule = Object.assign(
       {}, 
-      ...function _flatten(o) { 
-        return [].concat(...Object.keys(o)
+      ...function _flatten(o: any): any[] { 
+        return ([] as any[]).concat(...Object.keys(o)
           .map(k => 
             typeof o[k] === 'object' ?
               _flatten(o[k]) : 
@@ -185,13 +185,13 @@ export class SettingsRelayControlsComponent implements OnInit {
     }
   }
 
-  inputChanged(event) {
+  inputChanged(event: any) {
     var id = event && event.target && event.target.id || null;
     var displayValue = event && event.target && event.target.value || null;
     this.updateHelp(id, displayValue);
   }
     
-  optionSelected(event) {
+  optionSelected(event: any) {
     var id = event && event.source && event.source._id || null;
     var displayValue = event && event.source && event.source.selected && event.source.selected._element &&
       event.source.selected._element.nativeElement && event.source.selected._element.nativeElement.innerText &&

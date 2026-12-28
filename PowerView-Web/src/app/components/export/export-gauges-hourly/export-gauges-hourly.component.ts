@@ -62,7 +62,7 @@ export class ExportGaugesHourlyComponent implements OnInit {
     let data: any[] = [];
 
     for (let ix = 0; ix < exportSeriesSet.timestamps.length; ix++) {
-      let row = {};
+      let row: Record<string, any> = {};
 
       let name = "";
       exportSeriesSet.series.forEach(s => {

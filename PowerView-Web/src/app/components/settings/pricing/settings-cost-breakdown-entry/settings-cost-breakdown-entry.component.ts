@@ -37,7 +37,7 @@ export class SettingsCostBreakdownEntryComponent {
     endTime: FormControl<any>,
     amount: FormControl<any>
   }>;
-  @ViewChild('form', { static: true }) form;
+  @ViewChild('form', { static: true }) form!: NgForm;
 
   @Input({ required: true }) costBreakdownTitle!: string;
   @Input({ required: true }) costBreakdownCurrency!: string;
@@ -169,7 +169,7 @@ export class SettingsCostBreakdownEntryComponent {
   };
 
   public hasError(controlName: string, errorName: string) {
-    return this.formGroup.controls[controlName].hasError(errorName);
+    return this.formGroup.get(controlName)!.hasError(errorName);
   }
 
   public submitForm(formGroupValue: any) {

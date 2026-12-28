@@ -37,8 +37,7 @@ export class CrudeDataService {
   }
 
   public addManualReading(label: string, crudeValue: CrudeValue): Observable<any> {
-    let body = { ...crudeValue };
-    body["label"] = label;
+    let body = { ...crudeValue, label: label };
     return this.dataService.post(constLocal.devicesManualregisters, body)
       .pipe(catchError(error => {
         return throwError(this.convertToAddCrudeValueError(error));
