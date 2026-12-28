@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, AbstractControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { Router, ActivatedRoute } from "@angular/router";
 import { NGXLogger } from 'ngx-logger';
@@ -26,6 +26,7 @@ const decimalSeparatorParam = "decimalSeparator";
     selector: 'app-export',
     templateUrl: './export.component.html',
     styleUrls: ['./export.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatDatepickerModule]
 })
 export class ExportComponent implements OnInit {

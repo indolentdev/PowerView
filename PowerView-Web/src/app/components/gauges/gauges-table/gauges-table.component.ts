@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
@@ -15,6 +15,7 @@ import { MatSortModule } from '@angular/material/sort';
     selector: 'app-gauges-table',
     templateUrl: './gauges-table.component.html',
     styleUrls: ['./gauges-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, DecimalPipe, MatTableModule, MatSortModule]
 })
 export class GaugesTableComponent implements OnInit, OnChanges {

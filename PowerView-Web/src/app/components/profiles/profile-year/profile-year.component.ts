@@ -1,4 +1,4 @@
-import { Component, OnInit, Injectable } from '@angular/core';
+import { Component, OnInit, Injectable, ChangeDetectionStrategy } from '@angular/core';
 import { NGXLogger } from 'ngx-logger';
 
 import { DateAdapter } from '@angular/material/core';
@@ -24,6 +24,7 @@ export class YearCustomMomentDateAdapter extends MomentDateAdapter {
     providers: [
         { provide: DateAdapter, useClass: YearCustomMomentDateAdapter }
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ProfileComponent]
 })
 export class ProfileYearComponent implements OnInit {

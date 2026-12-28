@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { NGXLogger } from 'ngx-logger';
 import { ImportCreate } from '../../../../model/importCreate';
@@ -19,6 +19,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     selector: 'app-settings-import-energi-data-service',
     templateUrl: './settings-import-energi-data-service.component.html',
     styleUrls: ['./settings-import-energi-data-service.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, MatDatepickerModule]
 })
 export class SettingsImportEnergiDataServiceComponent {

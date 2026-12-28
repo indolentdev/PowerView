@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, AbstractControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { TranslateService } from '@ngx-translate/core';
@@ -27,6 +27,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-data-crude-add',
     templateUrl: './data-crude-add.component.html',
     styleUrls: ['./data-crude-add.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, DataCrudeTableComponent]
 })
 export class DataCrudeAddComponent implements OnInit {

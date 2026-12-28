@@ -1,6 +1,6 @@
 import { Component, OnInit,ViewChild, Input } from '@angular/core';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../../app.config";
 import { MatTableModule } from '@angular/material/table';
@@ -27,7 +27,7 @@ describe('ProfileGraphComponent', () => {
         ...translateProviders(),
         provideHighcharts({ modules: () => [import('highcharts/esm/highcharts-more')] }),
         { provide: NGXLogger, useValue: instance(log) },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]
 })

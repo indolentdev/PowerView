@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
@@ -15,6 +15,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     selector: 'app-settings-import-table',
     templateUrl: './settings-import-table.component.html',
     styleUrls: ['./settings-import-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule, MatCheckboxModule]
 })
 export class SettingsImportTableComponent {

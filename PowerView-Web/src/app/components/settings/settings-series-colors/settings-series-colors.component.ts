@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
 import { TranslateService } from '@ngx-translate/core';
@@ -13,6 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-series-colors',
     templateUrl: './settings-series-colors.component.html',
     styleUrls: ['./settings-series-colors.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, MatButtonModule, SettingsSeriesColorsTableComponent]
 })
 export class SettingsSeriesColorsComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Inject, Input, OnChanges, SimpleChanges, LOCALE_ID } from '@angular/core';
+import { Component, OnInit, ViewChild, Inject, Input, OnChanges, SimpleChanges, LOCALE_ID, ChangeDetectionStrategy } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -16,6 +16,7 @@ import { MatSortModule } from '@angular/material/sort';
     selector: 'app-events-table',
     templateUrl: './events-table.component.html',
     styleUrls: ['./events-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule]
 })
 export class EventsTableComponent implements OnInit, OnChanges {

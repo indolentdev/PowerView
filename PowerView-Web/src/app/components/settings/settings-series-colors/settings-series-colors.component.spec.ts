@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../../app.config";
 import { MatButtonModule } from '@angular/material/button';
@@ -36,7 +36,7 @@ describe('SettingsSerieColorsComponent', () => {
         { provide: NGXLogger, useValue: instance(log) },
         { provide: SettingsService, useValue: instance(settingsService) },
         { provide: MatSnackBar, useValue: instance(snackBar) },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]
 })

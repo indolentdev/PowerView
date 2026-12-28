@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
@@ -22,6 +22,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-profile-graphs',
     templateUrl: './settings-profile-graphs.component.html',
     styleUrls: ['./settings-profile-graphs.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsProfileGraphsTableComponent]
 })
 export class SettingsProfileGraphsComponent implements OnInit {

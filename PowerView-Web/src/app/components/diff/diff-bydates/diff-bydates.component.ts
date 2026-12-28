@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Router, ActivatedRoute } from "@angular/router";
 import { NGXLogger } from 'ngx-logger';
@@ -22,6 +22,7 @@ const toParam = "to";
     selector: 'app-diff-bydates',
     templateUrl: './diff-bydates.component.html',
     styleUrls: ['./diff-bydates.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatDatepickerModule, DiffTableComponent]
 })
 export class DiffBydatesComponent implements OnInit {

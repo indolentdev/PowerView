@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Inject, Input, LOCALE_ID } from '@angular/core';
+import { Component, OnInit, ViewChild, Inject, Input, LOCALE_ID, ChangeDetectionStrategy } from '@angular/core';
 import { formatNumber } from '@angular/common';
 import { NGXLogger } from 'ngx-logger';
 import { TranslateService } from '@ngx-translate/core';
@@ -16,6 +16,7 @@ import { HighchartsChartComponent } from 'highcharts-angular';
     selector: 'app-profile-graph',
     templateUrl: './profile-graph.component.html',
     styleUrls: ['./profile-graph.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [HighchartsChartComponent]
 })
 export class ProfileGraphComponent implements OnInit {

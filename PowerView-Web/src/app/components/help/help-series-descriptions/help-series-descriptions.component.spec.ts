@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../../app.config";
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -19,7 +19,7 @@ describe('HelpSeriesDescriptionsComponent', () => {
     imports: [HelpSeriesDescriptionsComponent, HelpSeriesDescriptionsTableComponent, SeriesMeasureKindsTableComponent, BrowserAnimationsModule,
         MatTableModule],
     providers: [
-        ...translateProviders(),provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+        ...translateProviders(),provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 })
     .compileComponents();
   });

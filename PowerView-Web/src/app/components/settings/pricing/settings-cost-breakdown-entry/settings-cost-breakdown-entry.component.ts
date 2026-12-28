@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatDialog, MatDialogConfig, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ConfirmComponent } from '../../../confirm/confirm.component'
@@ -24,6 +24,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
     selector: 'app-settings-cost-breakdown-entry',
     templateUrl: './settings-cost-breakdown-entry.component.html',
     styleUrls: ['./settings-cost-breakdown-entry.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatDatepickerModule]
 })
 export class SettingsCostBreakdownEntryComponent {

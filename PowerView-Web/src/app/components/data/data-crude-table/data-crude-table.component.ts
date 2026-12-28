@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
 import { ObisTranslateService } from '../../../services/obis-translate.service';
@@ -15,6 +15,7 @@ import { ScalerPipe } from '../../../pipes/scaler.pipe';
     selector: 'app-data-crude-table',
     templateUrl: './data-crude-table.component.html',
     styleUrls: ['./data-crude-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ScalerPipe, TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class DataCrudeTableComponent implements OnInit, OnChanges {

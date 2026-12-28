@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatDialog, MatDialogConfig, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ConfirmComponent } from '../../../confirm/confirm.component'
@@ -26,6 +26,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-cost-breakdown',
     templateUrl: './settings-cost-breakdown.component.html',
     styleUrls: ['./settings-cost-breakdown.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsCostBreakdownTableComponent, SettingsCostBreakdownEntryTableComponent, SettingsCostBreakdownEntryComponent]
 })
 export class SettingsCostBreakdownComponent {

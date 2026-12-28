@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewChild, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
@@ -15,6 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-series-colors-table',
     templateUrl: './settings-series-colors-table.component.html',
     styleUrls: ['./settings-series-colors-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ColorPickerDirective, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsSeriesColorsTableComponent implements OnInit, OnChanges {

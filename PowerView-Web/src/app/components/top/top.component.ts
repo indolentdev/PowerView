@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NGXLogger } from 'ngx-logger';
 import { MenuService } from '../../services/menu.service';
 
@@ -11,6 +11,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-top',
     templateUrl: './top.component.html',
     styleUrls: ['./top.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, RouterLink, MatMenuModule, MatButtonModule]
 })
 export class TopComponent implements OnInit {

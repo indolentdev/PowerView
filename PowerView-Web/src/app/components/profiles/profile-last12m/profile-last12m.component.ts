@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NGXLogger } from 'ngx-logger';
 
 import { Moment } from 'moment'
@@ -10,6 +10,7 @@ import { ProfileComponent } from '../profile/profile.component';
     selector: 'app-profile-last12m',
     templateUrl: './profile-last12m.component.html',
     styleUrls: ['./profile-last12m.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ProfileComponent]
 })
 export class ProfileLast12mComponent implements OnInit {

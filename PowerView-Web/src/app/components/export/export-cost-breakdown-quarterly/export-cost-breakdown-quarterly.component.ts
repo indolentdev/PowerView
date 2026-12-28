@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { NGXLogger } from 'ngx-logger';
 import { ExportTitleSpec } from '../../../model/exportTitleSpec';
@@ -16,6 +16,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-export-cost-breakdown-quarterly',
   templateUrl: './export-cost-breakdown-quarterly.component.html',
   styleUrl: './export-cost-breakdown-quarterly.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe, ExportCostBreakdownComponent]
 })
 export class ExportCostBreakdownQuarterlyComponent {

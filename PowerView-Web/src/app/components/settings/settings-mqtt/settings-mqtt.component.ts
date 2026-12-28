@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
@@ -17,6 +17,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     selector: 'app-settings-mqtt',
     templateUrl: './settings-mqtt.component.html',
     styleUrls: ['./settings-mqtt.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatCheckboxModule]
 })
 export class SettingsMqttComponent implements OnInit {

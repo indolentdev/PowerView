@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Router, ActivatedRoute } from "@angular/router";
 import { NGXLogger } from 'ngx-logger';
@@ -21,6 +21,7 @@ const dateParam = "date";
     selector: 'app-gauges-bydate',
     templateUrl: './gauges-bydate.component.html',
     styleUrls: ['./gauges-bydate.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatDatepickerModule, GaugesTableComponent]
 })
 export class GaugesBydateComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { NGXLogger } from 'ngx-logger';
 import { ExportSpec } from '../../../model/exportSpec';
@@ -16,6 +16,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-export-gauges-quarterly',
   templateUrl: './export-gauges-quarterly.component.html',
   styleUrl: './export-gauges-quarterly.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe, ExportComponent]
 })
 export class ExportGaugesQuarterlyComponent implements OnInit {

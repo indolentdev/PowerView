@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ConfirmParams } from './ConfirmParams';
@@ -14,6 +14,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     selector: 'app-confirm',
     templateUrl: './confirm.component.html',
     styleUrls: ['./confirm.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatDialogModule]
 })
 export class ConfirmComponent implements OnInit {

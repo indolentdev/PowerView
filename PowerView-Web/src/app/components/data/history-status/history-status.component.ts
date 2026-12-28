@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { NGXLogger } from 'ngx-logger';
@@ -18,6 +18,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-history-status',
     templateUrl: './history-status.component.html',
     styleUrls: ['./history-status.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, HistoryStatusTableComponent]
 })
 export class HistoryStatusComponent {

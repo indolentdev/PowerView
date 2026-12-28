@@ -7,7 +7,7 @@ import { Observable, of } from 'rxjs';
 import { MenuService } from '../../services/menu.service';
 import { ProfilePageNameSet } from '../../model/profilePageNameSet';
 
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { provideHttpClientTesting } from "@angular/common/http/testing";
 import { translateProviders } from "../../app.config";
 import { RouterModule, Routes } from '@angular/router';
@@ -42,7 +42,7 @@ describe('TopComponent', () => {
         { provide: APP_BASE_HREF, useValue: '/' },
         { provide: NGXLogger, useValue: instance(log) },
         { provide: MenuService, useValue: instance(menuService) },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]
 })

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { NGXLogger } from 'ngx-logger';
 import { GaugesService } from '../../../services/gauges.service';
 import { GaugeValueGroupSet } from '../../../model/gaugeValueGroupSet';
@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-guages-latest',
     templateUrl: './gauges-latest.component.html',
     styleUrls: ['./gauges-latest.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, GaugesTableComponent]
 })
 export class GaugesLatestComponent implements OnInit {

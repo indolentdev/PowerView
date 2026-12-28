@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter } from '@angular/core';
+import { Component, OnInit, ViewChild, Input, Output, OnChanges, SimpleChanges, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { NGXLogger } from 'ngx-logger';
@@ -15,6 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-cost-breakdown-entry-table',
     templateUrl: './settings-cost-breakdown-entry-table.component.html',
     styleUrls: ['./settings-cost-breakdown-entry-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DatePipe, MatTableModule, MatSortModule, MatButtonModule]
 })
 export class SettingsCostBreakdownEntryTableComponent {

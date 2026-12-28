@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatDialog, MatDialogConfig, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
@@ -20,6 +20,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-data-crude-bydate-table',
     templateUrl: './data-crude-bydate-table.component.html',
     styleUrls: ['./data-crude-bydate-table.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, DataCrudeTableComponent]
 })
 export class DataCrudeBydateTableComponent implements OnInit, OnChanges {

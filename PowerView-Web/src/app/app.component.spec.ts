@@ -2,7 +2,7 @@ import { APP_BASE_HREF } from '@angular/common';
 
 import { NGXLogger } from 'ngx-logger';
 
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from "@angular/common/http";
+import { HttpClient, provideHttpClient, withInterceptorsFromDi, withXhr } from "@angular/common/http";
 import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
@@ -42,7 +42,7 @@ describe('AppComponent', () => {
         ...translateProviders(),
         { provide: APP_BASE_HREF, useValue: '/' },
         { provide: NGXLogger, useValue: instance(log) },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting()
     ]
 }).compileComponents();

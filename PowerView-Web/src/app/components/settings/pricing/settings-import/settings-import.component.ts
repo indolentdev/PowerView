@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
 import { NGXLogger } from 'ngx-logger';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
     selector: 'app-settings-import',
     templateUrl: './settings-import.component.html',
     styleUrls: ['./settings-import.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, SettingsImportEnergiDataServiceComponent, SettingsImportTableComponent]
 })
 export class SettingsImportComponent {

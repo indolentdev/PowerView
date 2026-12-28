@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, FormControl, FormGroup, AbstractControl, ValidationErrors, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
@@ -28,6 +28,7 @@ class CrossFieldErrorMatcher implements ErrorStateMatcher {
     selector: 'app-settings-relay-controls',
     templateUrl: './settings-relay-controls.component.html',
     styleUrls: ['./settings-relay-controls.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, SettingsRelayControlsTableComponent]
 })
 export class SettingsRelayControlsComponent implements OnInit {

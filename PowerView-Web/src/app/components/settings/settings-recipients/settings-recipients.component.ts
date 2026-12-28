@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators, FormGroupDirective, NgForm } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 import { MatSnackBar, MatSnackBarRef, SimpleSnackBar } from '@angular/material/snack-bar';
@@ -21,6 +21,7 @@ import { MatButtonModule } from '@angular/material/button';
     selector: 'app-settings-recipients',
     templateUrl: './settings-recipients.component.html',
     styleUrls: ['./settings-recipients.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, SettingsRecipientsTableComponent]
 })
 export class SettingsRecipientsComponent implements OnInit {

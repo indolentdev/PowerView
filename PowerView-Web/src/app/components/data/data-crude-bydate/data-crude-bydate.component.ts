@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
 import { Router, ActivatedRoute } from "@angular/router";
 import { NGXLogger } from 'ngx-logger';
@@ -22,6 +22,7 @@ const dateParam = "date";
     selector: 'app-data-crude-bydate',
     templateUrl: './data-crude-bydate.component.html',
     styleUrls: ['./data-crude-bydate.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [TranslatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatDatepickerModule, DataCrudeBydateTableComponent]
 })
 export class DataCrudeByDateComponent implements OnInit {
