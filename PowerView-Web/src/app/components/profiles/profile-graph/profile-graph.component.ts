@@ -104,7 +104,8 @@ export class ProfileGraphComponent implements OnInit {
       tooltip: {
         useHTML:true,
         formatter: function (this: any): string { // the "this" reference is changed by the function..
-          var tooltipHtml = this.x + '<table>';
+          var header = this.points?.[0]?.key ?? this.key ?? this.x;
+          var tooltipHtml = header + '<table>';
           for (let point of this.points) {
             let val = point.y;
             let pointPoint = point.point;
